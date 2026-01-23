@@ -1,6 +1,6 @@
 
 {
-    "app_title": "APCNF Natural Farming",
+    "app_title": "Prakruthi Mithra",
     "nav_home": "Home",
     "nav_my_crops": "My Crops",
     "nav_inputs": "Inputs",
@@ -10,7 +10,7 @@
     "welcome_subtitle": "Your guide to successful natural farming.",
     "tip_of_the_day": "Tip of the Day",
     "share_tip": "Share Tip",
-    "learn_title": "Learn APCNF",
+    "learn_title": "Learn Natural Farming",
     "learn_desc": "Core principles and foundations.",
     "my_crops_title": "My Crops",
     "my_crops_desc": "Step-by-step crop guides.",
@@ -36,6 +36,7 @@
     "prompt1": "How do I make Jeevamrutham for 1 acre?",
     "prompt2": "What is the best mulch for tomato plants?",
     "prompt3": "My paddy leaves are turning yellow, what should I do?",
+    "prompt4": "What disease does this plant have?",
     "ask_button": "Ask Question",
     "getting_answer": "Getting Answer...",
     "expert_response": "Expert's Response:",
@@ -53,5 +54,10 @@
     "ingredients": "Ingredients",
     "method": "Method",
     "share_preparation": "Share Preparation",
-    "sharing_not_supported": "Sharing is not supported on this browser."
+    "sharing_not_supported": "Sharing is not supported on this browser.",
+    "upload_image": "Upload Image",
+    "remove_image": "Remove Image",
+    "listening": "Listening...",
+    "speak_now": "Speak Now",
+    "ask_with_image_placeholder": "Optionally add a question about the image..."
 }

@@ -1,4 +1,3 @@
-
 import type { Preparation } from '../types';
 
 type Language = 'en' | 'te' | 'hi';
@@ -47,6 +46,25 @@ const preparationsData: PreparationData = {
                 { title: 'Step 5: Application', description: 'After 48 hours, Jeevamrutham is ready. Apply it to the soil with irrigation water or by spraying.'},
             ],
         },
+        {
+            id: 'ghanajeevamrutham',
+            name: 'Ghana Jeevamrutham (Solid Manure)',
+            description: 'A solid, slow-release manure that provides nutrients to the soil for a longer period (up to 6 months).',
+            ingredients: [
+                { name: 'Cow Dung (Desi, dried)', quantity: '100 Kg' },
+                { name: 'Jaggery', quantity: '2 Kg' },
+                { name: 'Besan (Pulse Flour)', quantity: '2 Kg' },
+                { name: 'Handful of soil', quantity: '1 Handful' },
+                { name: 'Cow Urine (Desi)', quantity: 'Sufficient to moisten' },
+            ],
+            steps: [
+                { title: 'Step 1: Spread Dung', description: 'Spread 100 kg of cow dung on a clean, dry surface. Break up any large lumps.' },
+                { title: 'Step 2: Add Ingredients', description: 'Create a solution with 2 kg of jaggery, 2 kg of pulse flour, and a sufficient amount of cow urine. Sprinkle this solution over the cow dung.' },
+                { title: 'Step 3: Mix Thoroughly', description: 'Add a handful of soil and mix everything together thoroughly to form a uniform heap.' },
+                { title: 'Step 4: Dry', description: 'Cover the heap and let it ferment for 24 to 48 hours. Then, spread it out to dry in the shade for 10-15 days, turning it periodically.' },
+                { title: 'Step 5: Store & Apply', description: 'Once completely dry, crush it into a powder. Store it in a cool, dry place. Apply to the soil during land preparation.' },
+            ],
+        },
     ],
     te: [
         {
@@ -87,6 +105,25 @@ const preparationsData: PreparationData = {
                 { title: 'దశ 5: వాడకం', description: '48 గంటల తర్వాత, జీవామృతం సిద్ధంగా ఉంది. దీనిని నీటిపారుదల ద్వారా లేదా పిచికారీ చేయడం ద్వారా నేలకు అందించండి.' },
             ],
         },
+        {
+            id: 'ghanajeevamrutham',
+            name: 'ఘనజీవామృతం (ఘన ఎరువు)',
+            description: 'ఇది నేలకు ఎక్కువ కాలం (6 నెలల వరకు) పోషకాలను అందించే ఘన, నెమ్మదిగా విడుదలయ్యే ఎరువు.',
+            ingredients: [
+                { name: 'దేశీ ఆవు పేడ (ఎండినది)', quantity: '100 కిలోలు' },
+                { name: 'బెల్లం', quantity: '2 కిలోలు' },
+                { name: 'శనగపిండి', quantity: '2 కిలోలు' },
+                { name: 'గుప్పెడు మట్టి', quantity: '1 గుప్పెడు' },
+                { name: 'దేశీ ఆవు మూత్రం', quantity: 'తడిపేందుకు సరిపడా' },
+            ],
+            steps: [
+                { title: 'దశ 1: పేడను పరచండి', description: '100 కిలోల ఆవు పేడను శుభ్రమైన, పొడి ఉపరితలంపై పరచండి. పెద్ద గడ్డలను విరగ్గొట్టండి.' },
+                { title: 'దశ 2: పదార్థాలు కలపండి', description: '2 కిలోల బెల్లం, 2 కిలోల శనగపిండి, మరియు తగినంత ఆవు మూత్రంతో ఒక ద్రావణాన్ని సృష్టించండి. ఈ ద్రావణాన్ని ఆవు పేడపై చల్లండి.' },
+                { title: 'దశ 3: బాగా కలపండి', description: 'గుప్పెడు మట్టిని వేసి, అన్నింటినీ బాగా కలిపి ఒకేలాంటి కుప్పగా చేయండి.' },
+                { title: 'దశ 4: ఆరబెట్టండి', description: 'కుప్పను కప్పి 24 నుండి 48 గంటలు పులియబెట్టండి. ఆ తర్వాత, 10-15 రోజులు నీడలో ఆరబెట్టండి, క్రమానుగతంగా కలుపుతూ ఉండండి.' },
+                { title: 'దశ 5: నిల్వ & వాడకం', description: 'పూర్తిగా ఆరిన తర్వాత, దానిని పొడిగా చేయండి. చల్లని, పొడి ప్రదేశంలో నిల్వ చేయండి. భూమి తయారీ సమయంలో నేలకు అందించండి.' },
+            ],
+        },
     ],
     hi: [
         {
@@ -125,6 +162,25 @@ const preparationsData: PreparationData = {
                 { title: 'चरण 3: हिलाएं', description: 'घोल को कुछ मिनट के लिए दक्षिणावर्त दिशा में अच्छी तरह हिलाएं।' },
                 { title: 'चरण 4: किण्वन', description: 'बैरल को एक बोरी से ढक दें और 48 घंटे के लिए किण्वन होने दें। घोल को दिन में दो बार दक्षिणावर्त हिलाएं।' },
                 { title: 'चरण 5: अनुप्रयोग', description: '48 घंटों के बाद, जीवामृत तैयार है। इसे सिंचाई के पानी के साथ या छिड़काव द्वारा मिट्टी में डालें।' },
+            ],
+        },
+        {
+            id: 'ghanajeevamrutham',
+            name: 'घनजीवामृत (ठोस खाद)',
+            description: 'एक ठोस, धीमी गति से निकलने वाली खाद जो मिट्टी को लंबी अवधि (6 महीने तक) के लिए पोषक तत्व प्रदान करती है।',
+            ingredients: [
+                { name: 'गाय का गोबर (देसी, सूखा)', quantity: '100 किलो' },
+                { name: 'गुड़', quantity: '2 किलो' },
+                { name: 'बेसन (दाल का आटा)', quantity: '2 किलो' },
+                { name: 'मुट्ठी भर मिट्टी', quantity: '1 मुट्ठी' },
+                { name: 'गोमूत्र (देसी)', quantity: 'नम करने के लिए पर्याप्त' },
+            ],
+            steps: [
+                { title: 'चरण 1: गोबर फैलाएं', description: '100 किलो गाय के गोबर को एक साफ, सूखी सतह पर फैलाएं। किसी भी बड़े ढेले को तोड़ दें।' },
+                { title: 'चरण 2: सामग्री डालें', description: '2 किलो गुड़, 2 किलो दाल का आटा और पर्याप्त मात्रा में गोमूत्र के साथ एक घोल बनाएं। इस घोल को गाय के गोबर पर छिड़कें।' },
+                { title: 'चरण 3: अच्छी तरह मिलाएं', description: 'मुट्ठी भर मिट्टी डालें और सब कुछ अच्छी तरह मिलाकर एक समान ढेर बना लें।' },
+                { title: 'चरण 4: सुखाएं', description: 'ढेर को ढक दें और 24 से 48 घंटे के लिए किण्वन होने दें। फिर, इसे 10-15 दिनों के लिए छाया में सुखाएं, समय-समय पर इसे पलटते रहें।' },
+                { title: 'चरण 5: भंडारण और प्रयोग', description: 'पूरी तरह सूख जाने के बाद, इसे पीसकर पाउडर बना लें। इसे ठंडी, सूखी जगह पर स्टोर करें। भूमि की तैयारी के दौरान मिट्टी में डालें।' },
             ],
         },
     ]

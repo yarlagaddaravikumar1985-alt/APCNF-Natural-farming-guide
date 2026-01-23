@@ -1,5 +1,8 @@
 {
-  "name": "APCNF Natural Farming Guide",
-  "description": "A mobile-friendly guide to the principles and practices of Andhra Pradesh Community Managed Natural Farming (APCNF), featuring preparation guides, core pillars, and an AI-powered expert to answer your farming questions.",
-  "requestFramePermissions": []
+  "name": "Prakruthi Mithra",
+  "description": "A mobile-friendly guide to the principles and practices of Natural Farming, featuring preparation guides, core pillars, and an AI-powered expert to answer your farming questions.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ]
 }

@@ -4,7 +4,8 @@ import { cropDataContent } from '../data/cropData';
 import type { Crop, FarmingPhase } from '../types';
 import { ArrowLeftIcon, ChevronDownIcon, SpeakerIcon } from './icons';
 import { useLanguage } from '../contexts/LanguageContext';
-import { speak, getLangCode } from '../services/speechService';
+import { getLangCode } from '../services/speechService';
+import { useAudio } from '../contexts/AudioContext';
 
 const AccordionItem: React.FC<{
     phase: FarmingPhase;
@@ -12,6 +13,7 @@ const AccordionItem: React.FC<{
     onClick: () => void;
 }> = ({ phase, isOpen, onClick }) => {
     const { language, t } = useLanguage();
+    const { speak } = useAudio();
     const langCode = getLangCode(language);
     
     const speakAll = (textToSpeak: string) => {

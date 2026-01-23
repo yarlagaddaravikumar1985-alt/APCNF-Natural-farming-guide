@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import type { View } from './types';
 import BottomNav from './components/BottomNav';
 import Home from './components/Home';
-import LearnApcnf from './components/LearnApcnf';
+import LearnNaturalFarming from './components/LearnApcnf';
 import NaturalInputs from './components/NaturalInputs';
 import AskExpert from './components/AskExpert';
 import MyCrops from './components/MyCrops';
@@ -27,7 +27,7 @@ const App: React.FC = () => {
       case 'home':
         return <Home setView={setCurrentView} />;
       case 'learn':
-        return <LearnApcnf />;
+        return <LearnNaturalFarming />;
       case 'inputs':
         return <NaturalInputs />;
       case 'ask':

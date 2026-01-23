@@ -4,7 +4,8 @@ import type { Preparation } from '../types';
 import { CalculatorIcon, ShareIcon, SpeakerIcon } from './icons';
 import { useLanguage } from '../contexts/LanguageContext';
 import { preparationsData } from '../data/preparationsData';
-import { speak, getLangCode } from '../services/speechService';
+import { getLangCode } from '../services/speechService';
+import { useAudio } from '../contexts/AudioContext';
 
 const JeevamruthamCalculator: React.FC = () => {
     const [water, setWater] = useState(200);
@@ -50,6 +51,7 @@ const JeevamruthamCalculator: React.FC = () => {
 
 const PreparationCard: React.FC<{ prep: Preparation }> = ({ prep }) => {
     const { language, t } = useLanguage();
+    const { speak } = useAudio();
     const langCode = getLangCode(language);
 
     const handleShare = () => {

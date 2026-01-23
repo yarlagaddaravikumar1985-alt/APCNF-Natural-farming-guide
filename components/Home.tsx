@@ -11,15 +11,16 @@ interface HomeProps {
 
 const TipOfTheDay: React.FC = () => {
     const [tip, setTip] = useState('Loading your daily tip...');
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
 
     useEffect(() => {
         const fetchTip = async () => {
-            const dailyTip = await getDailyTip();
+            setTip('Loading your daily tip...');
+            const dailyTip = await getDailyTip(language);
             setTip(dailyTip);
         };
         fetchTip();
-    }, []);
+    }, [language]);
 
     const handleShare = () => {
         if (navigator.share) {

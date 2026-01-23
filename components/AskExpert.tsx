@@ -1,8 +1,59 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { askGemini } from '../services/geminiService';
-import { ArrowPathIcon, SparklesIcon } from './icons';
+import { ArrowPathIcon, SparklesIcon, MicrophoneIcon, CameraIcon, XCircleIcon } from './icons';
 import { useLanguage } from '../contexts/LanguageContext';
+import type { ImagePart } from '../types';
+
+// FIX: Add types for the Web Speech API to resolve TypeScript errors.
+// These interfaces define the shape of the SpeechRecognition API, which is not a standard part of TypeScript's built-in DOM types.
+interface SpeechRecognitionEvent extends Event {
+    readonly resultIndex: number;
+    readonly results: SpeechRecognitionResultList;
+}
+
+interface SpeechRecognitionResultList {
+    readonly length: number;
+    item(index: number): SpeechRecognitionResult;
+    [index: number]: SpeechRecognitionResult;
+}
+
+interface SpeechRecognitionResult {
+    readonly isFinal: boolean;
+    readonly length: number;
+    item(index: number): SpeechRecognitionAlternative;
+    [index: number]: SpeechRecognitionAlternative;
+}
+
+interface SpeechRecognitionAlternative {
+    readonly transcript: string;
+    readonly confidence: number;
+}
+
+interface SpeechRecognitionErrorEvent extends Event {
+    readonly error: string;
+    readonly message: string;
+}
+
+interface SpeechRecognition extends EventTarget {
+    continuous: boolean;
+    interimResults: boolean;
+    lang: string;
+    onresult: (event: SpeechRecognitionEvent) => void;
+    onerror: (event: SpeechRecognitionErrorEvent) => void;
+    onend: () => void;
+    start(): void;
+    stop(): void;
+    abort(): void;
+}
+
+// Extend the Window interface to include SpeechRecognition and webkitSpeechRecognition for browser compatibility.
+declare global {
+    interface Window {
+        SpeechRecognition?: new () => SpeechRecognition;
+        webkitSpeechRecognition?: new () => SpeechRecognition;
+    }
+}
 
 // Simple markdown-to-JSX parser
 const SimpleMarkdown: React.FC<{ text: string }> = ({ text }) => {
@@ -39,17 +90,22 @@ const SimpleMarkdown: React.FC<{ text: string }> = ({ text }) => {
 
 const AskExpert: React.FC = () => {
   const [query, setQuery] = useState('');
+  const [image, setImage] = useState<ImagePart | null>(null);
   const [response, setResponse] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [isOnline, setIsOnline] = useState(navigator.onLine);
+  const [isRecording, setIsRecording] = useState(false);
+
   const responseRef = useRef<HTMLDivElement>(null);
-  const { t } = useLanguage();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const recognitionRef = useRef<SpeechRecognition | null>(null);
+  const { t, language } = useLanguage();
 
   const examplePrompts = [
       t('prompt1'),
       t('prompt2'),
-      t('prompt3'),
+      t('prompt4'),
   ];
 
   useEffect(() => {
@@ -57,11 +113,37 @@ const AskExpert: React.FC = () => {
     const handleOffline = () => setIsOnline(false);
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
+
+    // Setup Speech Recognition
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      const recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      recognition.lang = language;
+
+      recognition.onresult = (event: SpeechRecognitionEvent) => {
+        const transcript = event.results[0][0].transcript;
+        setQuery(prev => prev ? `${prev} ${transcript}` : transcript);
+      };
+      recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
+        console.error('Speech recognition error:', event.error);
+        setError(`Speech recognition error: ${event.error}`);
+      };
+      recognition.onend = () => {
+        setIsRecording(false);
+      };
+      recognitionRef.current = recognition;
+    }
+
     return () => {
         window.removeEventListener('online', handleOnline);
         window.removeEventListener('offline', handleOffline);
+        if (recognitionRef.current) {
+          recognitionRef.current.abort();
+        }
     };
-  }, []);
+  }, [language]);
 
   useEffect(() => {
     if (response || error) {
@@ -71,19 +153,44 @@ const AskExpert: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!query.trim() || !isOnline) return;
+    if ((!query.trim() && !image) || !isOnline) return;
 
     setIsLoading(true);
     setError('');
     setResponse('');
 
     try {
-      const result = await askGemini(query);
+      const result = await askGemini(query, image, language);
       setResponse(result);
     } catch (err) {
       setError(t('error_ask_expert'));
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleMicClick = () => {
+    if (isRecording) {
+      recognitionRef.current?.stop();
+    } else {
+      recognitionRef.current?.start();
+      setIsRecording(true);
+    }
+  };
+
+  const handleImageUploadClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const base64Data = (reader.result as string).split(',')[1];
+        setImage({ data: base64Data, mimeType: file.type });
+      };
+      reader.readAsDataURL(file);
     }
   };
 
@@ -101,14 +208,44 @@ const AskExpert: React.FC = () => {
       )}
 
       <form onSubmit={handleSubmit} className="mb-6">
-        <textarea
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={t('ask_placeholder')}
-          className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-brand-green focus:border-brand-green resize-none"
-          rows={4}
-          disabled={isLoading || !isOnline}
-        />
+        <div className="relative">
+            <textarea
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={image ? t('ask_with_image_placeholder') : t('ask_placeholder')}
+              className="w-full p-3 pr-24 border border-gray-300 rounded-lg shadow-sm focus:ring-brand-green focus:border-brand-green resize-none"
+              rows={4}
+              disabled={isLoading || !isOnline}
+            />
+            <div className="absolute top-2 right-2 flex flex-col space-y-2">
+                {recognitionRef.current && (
+                    <button type="button" onClick={handleMicClick} disabled={!isOnline} className={`p-2 rounded-full ${isRecording ? 'bg-red-500 text-white animate-pulse' : 'bg-gray-200 text-gray-600 hover:bg-gray-300'}`}>
+                        <MicrophoneIcon className="w-6 h-6" />
+                    </button>
+                )}
+                <button type="button" onClick={handleImageUploadClick} disabled={!isOnline} className="p-2 bg-gray-200 text-gray-600 rounded-full hover:bg-gray-300">
+                    <CameraIcon className="w-6 h-6" />
+                </button>
+                <input type="file" accept="image/*" capture="environment" ref={fileInputRef} onChange={handleImageChange} className="hidden" />
+            </div>
+        </div>
+
+        {isRecording && <p className="text-center text-red-500 font-semibold mt-2">{t('listening')}</p>}
+
+        {image && (
+          <div className="mt-4 relative w-40 h-40 mx-auto">
+            <img src={`data:${image.mimeType};base64,${image.data}`} alt="Upload preview" className="rounded-lg object-cover w-full h-full shadow-md" />
+            <button
+              type="button"
+              onClick={() => setImage(null)}
+              className="absolute -top-2 -right-2 bg-white rounded-full p-1 shadow-lg"
+              aria-label={t('remove_image')}
+            >
+              <XCircleIcon className="w-8 h-8 text-red-500 hover:text-red-700" />
+            </button>
+          </div>
+        )}
+
         <div className="my-2 space-y-2">
             {examplePrompts.map(prompt => (
                 <button
@@ -124,7 +261,7 @@ const AskExpert: React.FC = () => {
         </div>
         <button
           type="submit"
-          disabled={isLoading || !query.trim() || !isOnline}
+          disabled={isLoading || (!query.trim() && !image) || !isOnline}
           className="mt-2 w-full bg-brand-green text-white font-bold py-3 px-4 rounded-lg shadow-md hover:bg-brand-light-green transition-colors duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center"
         >
           {isLoading ? (

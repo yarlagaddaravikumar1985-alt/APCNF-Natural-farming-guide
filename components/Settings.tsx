@@ -1,12 +1,12 @@
 
-import React, { useState } from 'react';
+import React from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useAudio } from '../contexts/AudioContext';
 import { LanguageIcon, SpeakerIcon } from './icons';
 
 const Settings: React.FC = () => {
   const { language, setLanguage, t } = useLanguage();
-  // In a real app, this state would be managed in a global context
-  const [isAudioEnabled, setIsAudioEnabled] = useState(true);
+  const { isAudioEnabled, toggleAudio } = useAudio();
 
   const languages: Record<string, string> = {
     te: 'తెలుగు',
@@ -49,7 +49,7 @@ const Settings: React.FC = () => {
           <div className="flex justify-between items-center">
             <p className="text-gray-600">{t('audio_setting_desc')}</p>
             <button
-              onClick={() => setIsAudioEnabled(!isAudioEnabled)}
+              onClick={toggleAudio}
               className={`relative inline-flex items-center h-6 rounded-full w-11 transition-colors duration-300 ${
                 isAudioEnabled ? 'bg-brand-green' : 'bg-gray-300'
               }`}

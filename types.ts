@@ -1,6 +1,8 @@
 
 import type { ComponentType } from 'react';
 
+export type Language = 'en' | 'te' | 'hi';
+
 export type View = 'home' | 'learn' | 'myCrops' | 'inputs' | 'pests' | 'soil' | 'community' | 'settings' | 'ask';
 
 export interface NavItem {
@@ -59,4 +61,9 @@ export interface InfoCardData {
     title: string;
     mainText: string;
     points: string[];
+}
+
+export interface ImagePart {
+  data: string; // base64 encoded
+  mimeType: string;
 }

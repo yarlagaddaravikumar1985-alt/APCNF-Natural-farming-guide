@@ -3,10 +3,12 @@ import React from 'react';
 import { pillarsData } from '../data/pillarsData';
 import { useLanguage } from '../contexts/LanguageContext';
 import { SpeakerIcon } from './icons';
-import { speak, getLangCode } from '../services/speechService';
+import { getLangCode } from '../services/speechService';
+import { useAudio } from '../contexts/AudioContext';
 
-const LearnApcnf: React.FC = () => {
+const LearnNaturalFarming: React.FC = () => {
   const { language, t } = useLanguage();
+  const { speak } = useAudio();
   const currentItems = pillarsData[language];
   const langCode = getLangCode(language);
 
@@ -37,4 +39,4 @@ const LearnApcnf: React.FC = () => {
   );
 };
 
-export default LearnApcnf;
+export default LearnNaturalFarming;

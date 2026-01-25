@@ -236,6 +236,303 @@ const cropDataContent: Record<Language, Crop[]> = {
                     ]
                 }
             ]
+        },
+        {
+            id: 'black-gram',
+            name: 'Black Gram',
+            teluguName: 'మినుములు',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'Phase 1: Pre-Sowing',
+                    steps: [
+                        { title: 'Land Preparation', details: 'Requires minimal tillage. Prepare a fine seedbed for good germination.' },
+                        { title: 'Seed Treatment', details: 'Treat seeds with Beejamrutham to protect them from seed and soil-borne diseases.' },
+                    ]
+                },
+                {
+                    title: 'Phase 2: Sowing and Growth',
+                    steps: [
+                        { title: 'Sowing', details: 'Best sown as a rainfed crop during the Kharif season. Maintain a spacing of 30x10 cm.' },
+                        { title: 'Jeevamrutham', details: 'Apply 200 litres of Jeevamrutham per acre 20-25 days after sowing with irrigation.' },
+                    ]
+                },
+                {
+                    title: 'Phase 3: Pest Management',
+                    steps: [
+                        { title: 'Pests', details: 'Manage aphids, jassids, and pod borers by spraying Neemastram.' },
+                        { title: 'Diseases', details: 'To control powdery mildew, spray a solution of sour buttermilk.' },
+                    ]
+                },
+                {
+                    title: 'Phase 4: Harvesting',
+                    steps: [
+                        { title: 'Timing', details: 'Harvest the crop when the pods turn black and become brittle.' },
+                        { title: 'Method', details: 'Cut the entire plant, dry it in the sun, and then thresh to separate the grains.' },
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'green-gram',
+            name: 'Green Gram',
+            teluguName: 'పెసలు',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'Phase 1: Pre-Sowing',
+                    steps: [
+                        { title: 'Land Preparation', details: 'Prepare a well-levelled seedbed with fine tilth. Ensure good drainage.' },
+                        { title: 'Seed Treatment', details: 'Treat seeds with Beejamrutham to ensure good germination and disease resistance.' },
+                    ]
+                },
+                {
+                    title: 'Phase 2: Sowing and Growth',
+                    steps: [
+                        { title: 'Sowing', details: 'Sow seeds at a spacing of 25x10 cm. It can be grown in both Kharif and Rabi seasons.' },
+                        { title: 'Jeevamrutham', details: 'Apply Jeevamrutham 20 days after sowing to boost microbial activity.' },
+                    ]
+                },
+                {
+                    title: 'Phase 3: Pest Management',
+                    steps: [
+                        { title: 'Yellow Mosaic Virus', details: 'Control the vector (whitefly) by spraying Neemastram preventively.' },
+                        { title: 'Pod Borers', details: 'Spray Brahmastram if pod borer infestation is observed.' },
+                    ]
+                },
+                {
+                    title: 'Phase 4: Harvesting',
+                    steps: [
+                        { title: 'Timing', details: 'Harvest when 80% of the pods turn brownish-black. Harvesting is usually done in 2-3 pickings.' },
+                        { title: 'Method', details: 'Pick the mature pods, dry them in the sun, and thresh to extract the grains.' },
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'cotton',
+            name: 'Cotton',
+            teluguName: 'పత్తి',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'Phase 1: Pre-Sowing',
+                    steps: [
+                        { title: 'Land Preparation', details: 'Requires deep ploughing. Prepare the land to be weed-free.' },
+                        { title: 'Enrichment', details: 'Apply 500 kg of Ghanajeevamrutham per acre during the final ploughing.' },
+                        { title: 'Seed Treatment', details: 'Treat delinted seeds with Beejamrutham.' },
+                    ]
+                },
+                {
+                    title: 'Phase 2: Sowing and Growth',
+                    steps: [
+                        { title: 'Sowing', details: 'Sow seeds with proper spacing (e.g., 90x60 cm). Consider intercropping with pulses.' },
+                        { title: 'Jeevamrutham', details: 'Apply Jeevamrutham every 15-20 days until the boll development stage.' },
+                        { title: 'Mulching', details: 'Apply mulch to conserve soil moisture, which is critical for cotton.' },
+                    ]
+                },
+                {
+                    title: 'Phase 3: Pest Management',
+                    steps: [
+                        { title: 'Sucking Pests', details: 'For Jassids and Aphids, spray Neemastram.' },
+                        { title: 'Bollworms', details: 'Use pheromone traps to monitor for Pink Bollworm. Spray Brahmastram or Agniastram for control.' },
+                    ]
+                },
+                {
+                    title: 'Phase 4: Harvesting',
+                    steps: [
+                        { title: 'Timing', details: 'Start picking when the bolls are fully mature and burst open.' },
+                        { title: 'Method', details: 'Picking should be done in the morning to avoid moisture. Pick clean cotton separately from contaminated bolls.' },
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'chili',
+            name: 'Chili',
+            teluguName: 'మిరప',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'Phase 1: Nursery and Transplanting',
+                    steps: [
+                        { title: 'Nursery', details: 'Prepare raised nursery beds. Treat seeds with Beejamrutham before sowing.' },
+                        { title: 'Transplanting', details: 'Transplant seedlings after 30-40 days to the main field.' },
+                        { title: 'Soil Enrichment', details: 'Apply Ghanajeevamrutham in the pits before transplanting.' },
+                    ]
+                },
+                {
+                    title: 'Phase 2: Growth Stage',
+                    steps: [
+                        { title: 'Jeevamrutham', details: 'Apply Jeevamrutham every 10-15 days.' },
+                        { title: 'Mulching', details: 'Mulching is critical to conserve moisture and keep the soil cool.' },
+                    ]
+                },
+                {
+                    title: 'Phase 3: Pest Management',
+                    steps: [
+                        { title: 'Thrips and Mites', details: 'Spray Neemastram or a solution of sour buttermilk to manage sucking pests.' },
+                        { title: 'Fruit Borer', details: 'Use Agniastram for controlling fruit borer.' },
+                        { title: 'Fungal Diseases', details: 'Spray diluted sour buttermilk to prevent fungal infections like anthracnose.' },
+                    ]
+                },
+                {
+                    title: 'Phase 4: Harvesting',
+                    steps: [
+                        { title: 'Timing', details: 'Harvesting can be done at both green and red ripe stages depending on the market requirement.' },
+                        { title: 'Method', details: 'Pick the chilies along with their stalks. Dry the red chilies in the sun until they are crisp.' },
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'turmeric',
+            name: 'Turmeric',
+            teluguName: 'పసుపు',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'Phase 1: Pre-Planting',
+                    steps: [
+                        { title: 'Land Preparation', details: 'Prepare raised beds of 15 cm height and 1m width. Ensure the soil is fine and friable.' },
+                        { title: 'Enrichment', details: 'Apply Ghanajeevamrutham to the beds before planting.' },
+                        { title: 'Seed Treatment', details: 'Treat the seed rhizomes with Beejamrutham.' },
+                    ]
+                },
+                {
+                    title: 'Phase 2: Planting and Growth',
+                    steps: [
+                        { title: 'Planting', details: 'Plant the rhizomes in the beds with a spacing of 30x20 cm.' },
+                        { title: 'Mulching', details: 'Mulching is essential immediately after planting to protect rhizomes from sun exposure and conserve moisture.' },
+                        { title: 'Jeevamrutham', details: 'Apply Jeevamrutham once a month.' },
+                    ]
+                },
+                {
+                    title: 'Phase 3: Pest Management',
+                    steps: [
+                        { title: 'Rhizome Rot', details: 'Ensure excellent drainage to prevent rot. Drenching the soil with Jeevamrutham can help.' },
+                        { title: 'Leaf Spot', details: 'Spray sour buttermilk solution to manage leaf spot diseases.' },
+                    ]
+                },
+                {
+                    title: 'Phase 4: Harvesting',
+                    steps: [
+                        { title: 'Timing', details: 'Harvest when the leaves and stem turn yellow and dry up, usually 7-9 months after planting.' },
+                        { title: 'Method', details: 'Carefully dig up the rhizomes. Separate the mother rhizomes from the fingers.' },
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'banana',
+            name: 'Banana',
+            teluguName: 'అరటి',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'Phase 1: Planting',
+                    steps: [
+                        { title: 'Pit Preparation', details: 'Dig pits of 45x45x45 cm. Fill with topsoil mixed with Ghanajeevamrutham.' },
+                        { title: 'Sucker Treatment', details: 'Treat the suckers by dipping them in Beejamrutham solution before planting.' },
+                    ]
+                },
+                {
+                    title: 'Phase 2: Growth and Maintenance',
+                    steps: [
+                        { title: 'Jeevamrutham', details: 'Banana is a heavy feeder. Apply Jeevamrutham every 15 days.' },
+                        { title: 'Mulching', details: 'Apply heavy mulch around the plant basin to conserve moisture and provide organic matter.' },
+                        { title: 'De-suckering', details: 'Remove unwanted suckers regularly to support the main plant.' },
+                    ]
+                },
+                {
+                    title: 'Phase 3: Pest Management',
+                    steps: [
+                        { title: 'Rhizome Weevil', details: 'Keep the plant basin clean. Drenching with Jeevamrutham helps maintain soil health.' },
+                        { title: 'Leaf Spot (Sigatoka)', details: 'Remove and burn affected leaves. Spray sour buttermilk solution.' },
+                    ]
+                },
+                {
+                    title: 'Phase 4: Harvesting',
+                    steps: [
+                        { title: 'Timing', details: 'Harvest the bunch when the fruits are plump and have turned from dark green to a lighter green.' },
+                        { title: 'Method', details: 'Cut the bunch from the plant, leaving a long stalk for handling.' },
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'mango',
+            name: 'Mango',
+            teluguName: 'మామిడి',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'Phase 1: Planting (New Orchards)',
+                    steps: [
+                        { title: 'Pit Preparation', details: 'Dig pits of 1x1x1 meter. Fill them with topsoil mixed with Ghanajeevamrutham and let it settle.' },
+                        { title: 'Planting', details: 'Plant the sapling in the center of the pit.' },
+                    ]
+                },
+                {
+                    title: 'Phase 2: Orchard Maintenance',
+                    steps: [
+                        { title: 'Jeevamrutham', details: 'Apply Jeevamrutham to the tree basin, especially before and after the monsoon, and before flowering.' },
+                        { title: 'Mulching', details: 'Keep the tree basin covered with mulch throughout the year.' },
+                        { title: 'Pruning', details: 'Prune dead or diseased branches after harvesting.' },
+                    ]
+                },
+                {
+                    title: 'Phase 3: Pest Management',
+                    steps: [
+                        { title: 'Hoppers and Mealybugs', details: 'Spray Neemastram during the flowering stage to manage hoppers. Keep the basin clean to avoid mealybugs.' },
+                        { title: 'Fruit Fly', details: 'Use pheromone traps to monitor and catch fruit flies.' },
+                    ]
+                },
+                {
+                    title: 'Phase 4: Harvesting',
+                    steps: [
+                        { title: 'Timing', details: 'Harvest when the fruits are physiologically mature (the "shoulder" near the stalk flattens).' },
+                        { title: 'Method', details: 'Harvest with a stalk of about 2-3 cm to avoid sap burn.' },
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'lemon',
+            name: 'Lemon',
+            teluguName: 'నిమ్మ',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'Phase 1: Planting',
+                    steps: [
+                        { title: 'Pit Preparation', details: 'Prepare pits of 60x60x60 cm. Fill with soil and Ghanajeevamrutham.' },
+                        { title: 'Planting', details: 'Plant the saplings during the monsoon season.' },
+                    ]
+                },
+                {
+                    title: 'Phase 2: Maintenance',
+                    steps: [
+                        { title: 'Jeevamrutham', details: 'Apply Jeevamrutham to the plant basin every month.' },
+                        { title: 'Mulching', details: 'Mulch the basin to conserve moisture and control weeds.' },
+                        { title: 'Pruning', details: 'Lightly prune branches after harvesting to encourage new growth.' },
+                    ]
+                },
+                {
+                    title: 'Phase 3: Pest Management',
+                    steps: [
+                        { title: 'Leaf Miner and Aphids', details: 'Spray Neem oil or Neemastram to control these pests.' },
+                        { title: 'Gummosis', details: 'Ensure good drainage and avoid injury to the bark. Keep the soil away from the main trunk.' },
+                    ]
+                },
+                {
+                    title: 'Phase 4: Harvesting',
+                    steps: [
+                        { title: 'Timing', details: 'Harvest when fruits are fully grown and have turned from dark green to a shiny light green or yellow.' },
+                        { title: 'Method', details: 'Pick the fruits carefully without damaging the plant.' },
+                    ]
+                }
+            ]
         }
     ],
     te: [
@@ -391,6 +688,377 @@ const cropDataContent: Record<Language, Crop[]> = {
                     steps: [
                         { title: 'సమయం', details: 'ఆకులు ఎరుపు-గోధుమ రంగులోకి మారి రాలడం ప్రారంభించినప్పుడు కోయాలి.' },
                         { title: 'విధానం', details: 'మొత్తం మొక్కను పెకలించి, కొన్ని రోజులు ఎండలో ఆరబెట్టి, ఆపై గింజలను వేరు చేయడానికి నూర్పిడి చేయండి.' },
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'maize',
+            name: 'మొక్కజొన్న',
+            teluguName: 'Maize',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'దశ 1: విత్తడానికి ముందు',
+                    steps: [
+                        { title: 'భూమి తయారీ', details: 'భూమిని 2-3 సార్లు దున్ని మెత్తగా చేయాలి. పొలాన్ని బాగా చదును చేయాలి.' },
+                        { title: 'నేల సమృద్ధి', details: 'చివరి దుక్కిలో ఎకరానికి 400 కిలోల ఘనజీవామృతం వేయాలి.' },
+                        { title: 'విత్తన శుద్ధి', details: 'విత్తే ముందు విత్తనాలను బీజామృతంతో శుద్ధి చేయాలి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 2: విత్తడం & పెరుగుదల',
+                    steps: [
+                        { title: 'విత్తడం', details: '60x20 సెం.మీ దూరంలో వరుసలలో విత్తాలి. పప్పుధాన్యాలతో అంతరపంట ప్రయోజనకరం.' },
+                        { title: 'జీవామృతం', details: 'విత్తిన 25-30 రోజులకు మరియు మళ్లీ 45-50 రోజులకు ఎకరానికి 200 లీటర్ల జీవామృతం అందించాలి.' },
+                        { title: 'ఆచ్ఛాదన', details: 'తేమను నిలుపుకోవడానికి వరుసల మధ్య గడ్డి లేదా ఎండుటాకులతో ఆచ్ఛాదన వేయాలి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 3: తెగుళ్ల నిర్వహణ',
+                    steps: [
+                        { title: 'కాండం తొలిచే పురుగు & ఫాల్ ఆర్మీవార్మ్', details: 'నివారణ చర్యగా నీమాస్త్రం పిచికారీ చేయాలి. ముట్టడికి, మొక్క సుడిపై దృష్టి పెట్టి అగ్నిఅస్త్రం వాడాలి.' },
+                        { title: 'నీటి యాజమాన్యం', details: 'పూత మరియు గింజ నిండే దశలు నీటికి కీలకం. వాఫస పరిస్థితిని నిర్ధారించుకోవాలి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 4: కోత',
+                    steps: [
+                        { title: 'సమయం', details: 'కంకి పై పొట్టు పచ్చ నుండి పసుపు రంగులోకి మారి, గింజలు గట్టిపడినప్పుడు కోయాలి.' },
+                        { title: 'విధానం', details: 'కంకులను ఒలిచి, గింజలను వేరుచేయడానికి ముందు ఎండలో ఆరబెట్టాలి.' },
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'pigeon-pea',
+            name: 'కంది',
+            teluguName: 'Pigeon Pea',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'దశ 1: విత్తడానికి ముందు',
+                    steps: [
+                        { title: 'భూమి తయారీ', details: 'ఇది లోతైన వేరు పంట కాబట్టి లోతైన దుక్కి సిఫార్సు చేయబడింది. మంచి డ్రైనేజీని నిర్ధారించుకోండి.' },
+                        { title: 'విత్తన శుద్ధి', details: 'ఎండు తెగులు మరియు ఇతర నేల ద్వారా సంక్రమించే వ్యాధులను నిర్వహించడానికి విత్తనాలను బీజామృతంతో శుద్ధి చేయండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 2: విత్తడం & పెరుగుదల',
+                    steps: [
+                        { title: 'విత్తడం', details: 'వర్షాకాలం ప్రారంభంతో విత్తుకోవాలి. దీనిని తరచుగా వేరుశనగ, జొన్న లేదా చిరుధాన్యాలతో అంతరపంటగా పండిస్తారు.' },
+                        { title: 'జీవామృతం', details: 'విత్తిన 30 రోజులకు మరియు మళ్లీ పూత దశలో జీవామృతం అందించాలి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 3: తెగుళ్ల నిర్వహణ',
+                    steps: [
+                        { title: 'కాయ తొలిచే పురుగుల సముదాయం', details: 'గుడ్లు పెట్టడాన్ని నివారించడానికి పూత దశలో నీమాస్త్రం పిచికారీ చేయండి. లార్వా ముట్టడికి బ్రహ్మాస్త్రం ఉపయోగించండి.' },
+                        { title: 'ఎండు తెగులు', details: 'ఎండు తెగులు నిరోధక రకాలను ఎంచుకోండి మరియు పొలాల్లో నీరు నిలిచిపోకుండా చూసుకోండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 4: కోత',
+                    steps: [
+                        { title: 'సమయం', details: '70-80% కాయలు పక్వానికి వచ్చి గోధుమ రంగులోకి మారినప్పుడు కోయాలి.' },
+                        { title: 'విధానం', details: 'మొక్కలను కోసి, వారం రోజులు ఎండలో ఆరబెట్టి, ఆపై విత్తనాలను వేరు చేయడానికి నూర్పిడి చేయండి.' },
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'black-gram',
+            name: 'మినుములు',
+            teluguName: 'Black Gram',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'దశ 1: విత్తడానికి ముందు',
+                    steps: [
+                        { title: 'భూమి తయారీ', details: 'కనీస దుక్కి అవసరం. మంచి అంకురోత్పత్తికి మెత్తటి విత్తన మడిని సిద్ధం చేయండి.' },
+                        { title: 'విత్తన శుద్ధి', details: 'విత్తన మరియు నేల ద్వారా సంక్రమించే వ్యాధుల నుండి రక్షించడానికి విత్తనాలను బీజామృతంతో శుద్ధి చేయండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 2: విత్తడం మరియు పెరుగుదల',
+                    steps: [
+                        { title: 'విత్తడం', details: 'ఖరీఫ్ సీజన్‌లో వర్షాధార పంటగా విత్తుకోవడం ఉత్తమం. 30x10 సెం.మీ దూరం పాటించండి.' },
+                        { title: 'జీవామృతం', details: 'విత్తిన 20-25 రోజులకు ఎకరానికి 200 లీటర్ల జీవామృతాన్ని నీటిపారుదలతో పాటు అందించండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 3: తెగుళ్ల నిర్వహణ',
+                    steps: [
+                        { title: 'పురుగులు', details: 'అఫిడ్స్, జాసిడ్స్ మరియు కాయ తొలిచే పురుగులను నీమాస్త్రం పిచికారీ చేయడం ద్వారా నిర్వహించండి.' },
+                        { title: 'వ్యాధులు', details: 'బూడిద తెగులును నియంత్రించడానికి, పుల్లటి మజ్జిగ ద్రావణాన్ని పిచికారీ చేయండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 4: కోత',
+                    steps: [
+                        { title: 'సమయం', details: 'కాయలు నల్లగా మరియు పెళుసుగా మారినప్పుడు పంట కోయాలి.' },
+                        { title: 'విధానం', details: 'మొత్తం మొక్కను కోసి, ఎండలో ఆరబెట్టి, ఆపై గింజలను వేరు చేయడానికి నూర్పిడి చేయండి.' },
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'green-gram',
+            name: 'పెసలు',
+            teluguName: 'Green Gram',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'దశ 1: విత్తడానికి ముందు',
+                    steps: [
+                        { title: 'భూమి తయారీ', details: 'మెత్తటి దుక్కితో బాగా చదును చేసిన విత్తన మడిని సిద్ధం చేయండి. మంచి డ్రైనేజీని నిర్ధారించుకోండి.' },
+                        { title: 'విత్తన శుద్ధి', details: 'మంచి అంకురోత్పత్తి మరియు వ్యాధి నిరోధకత కోసం విత్తనాలను బీజామృతంతో శుద్ధి చేయండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 2: విత్తడం మరియు పెరుగుదల',
+                    steps: [
+                        { title: 'విత్తడం', details: '25x10 సెం.మీ దూరంలో విత్తనాలను విత్తుకోవాలి. దీనిని ఖరీఫ్ మరియు రబీ సీజన్లలో పండించవచ్చు.' },
+                        { title: 'జీవామృతం', details: 'సూక్ష్మజీవుల కార్యకలాపాలను పెంచడానికి విత్తిన 20 రోజులకు జీవామృతం అందించండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 3: తెగుళ్ల నిర్వహణ',
+                    steps: [
+                        { title: 'పసుపు రంగు మొజాయిక్ వైరస్', details: 'వాహకాన్ని (తెల్లదోమ) నివారణగా నీమాస్త్రం పిచికారీ చేయడం ద్వారా నియంత్రించండి.' },
+                        { title: 'కాయ తొలిచే పురుగులు', details: 'కాయ తొలిచే పురుగు ముట్టడి గమనించినట్లయితే బ్రహ్మాస్త్రం పిచికారీ చేయండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 4: కోత',
+                    steps: [
+                        { title: 'సమయం', details: '80% కాయలు గోధుమ-నలుపు రంగులోకి మారినప్పుడు కోయాలి. కోత సాధారణంగా 2-3 సార్లు చేస్తారు.' },
+                        { title: 'విధానం', details: 'పక్వానికి వచ్చిన కాయలను కోసి, ఎండలో ఆరబెట్టి, గింజలను తీయడానికి నూర్పిడి చేయండి.' },
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'cotton',
+            name: 'పత్తి',
+            teluguName: 'Cotton',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'దశ 1: విత్తడానికి ముందు',
+                    steps: [
+                        { title: 'భూమి తయారీ', details: 'లోతైన దుక్కి అవసరం. భూమిని కలుపు రహితంగా సిద్ధం చేయండి.' },
+                        { title: 'సమృద్ధి', details: 'చివరి దుక్కిలో ఎకరానికి 500 కిలోల ఘనజీవామృతం వేయండి.' },
+                        { title: 'విత్తన శుద్ధి', details: 'లింట్ తీసిన విత్తనాలను బీజామృతంతో శుద్ధి చేయండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 2: విత్తడం మరియు పెరుగుదల',
+                    steps: [
+                        { title: 'విత్తడం', details: 'సరైన దూరంలో (ఉదా., 90x60 సెం.మీ) విత్తనాలను విత్తుకోవాలి. పప్పుధాన్యాలతో అంతరపంటను పరిగణించండి.' },
+                        { title: 'జీవామృతం', details: 'కాయ అభివృద్ధి దశ వరకు ప్రతి 15-20 రోజులకు జీవామృతం అందించండి.' },
+                        { title: 'ఆచ్ఛాదన', details: 'నేల తేమను నిలుపుకోవడానికి ఆచ్ఛాదన వేయండి, ఇది పత్తికి చాలా ముఖ్యం.' },
+                    ]
+                },
+                {
+                    title: 'దశ 3: తెగుళ్ల నిర్వహణ',
+                    steps: [
+                        { title: 'రసం పీల్చే పురుగులు', details: 'జాసిడ్స్ మరియు అఫిడ్స్ కోసం, నీమాస్త్రం పిచికారీ చేయండి.' },
+                        { title: 'కాయ తొలిచే పురుగులు', details: 'గులాబీ రంగు పురుగును గమనించడానికి ఫెరోమోన్ ఉచ్చులు వాడండి. నియంత్రణకు బ్రహ్మాస్త్రం లేదా అగ్నిఅస్త్రం పిచికారీ చేయండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 4: కోత',
+                    steps: [
+                        { title: 'సమయం', details: 'కాయలు పూర్తిగా పక్వానికి వచ్చి పగిలినప్పుడు ఏరడం ప్రారంభించండి.' },
+                        { title: 'విధానం', details: 'తేమను నివారించడానికి ఉదయం పూట ఏరాలి. కలుషితమైన కాయల నుండి శుభ్రమైన పత్తిని వేరుగా ఏరాలి.' },
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'chili',
+            name: 'మిరప',
+            teluguName: 'Chili',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'దశ 1: నర్సరీ మరియు నాటడం',
+                    steps: [
+                        { title: 'నర్సరీ', details: 'ఎత్తైన నారుమడులను సిద్ధం చేయండి. విత్తే ముందు విత్తనాలను బీజామృతంతో శుద్ధి చేయండి.' },
+                        { title: 'నాటడం', details: '30-40 రోజుల తర్వాత నారును ప్రధాన పొలంలో నాటాలి.' },
+                        { title: 'నేల సమృద్ధి', details: 'నాటడానికి ముందు గుంతలలో ఘనజీవామృతం వేయండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 2: పెరుగుదల దశ',
+                    steps: [
+                        { title: 'జీవామృతం', details: 'ప్రతి 10-15 రోజులకు జీవామృతం అందించండి.' },
+                        { title: 'ఆచ్ఛాదన', details: 'తేమను నిలుపుకోవడానికి మరియు నేలను చల్లగా ఉంచడానికి ఆచ్ఛాదన చాలా ముఖ్యం.' },
+                    ]
+                },
+                {
+                    title: 'దశ 3: తెగుళ్ల నిర్వహణ',
+                    steps: [
+                        { title: 'తామర పురుగులు మరియు నల్లి', details: 'రసం పీల్చే పురుగులను నిర్వహించడానికి నీమాస్త్రం లేదా పుల్లటి మజ్జిగ ద్రావణాన్ని పిచికారీ చేయండి.' },
+                        { title: 'పండు తొలిచే పురుగు', details: 'పండు తొలిచే పురుగును నియంత్రించడానికి అగ్నిఅస్త్రం వాడండి.' },
+                        { title: 'ఫంగల్ వ్యాధులు', details: 'ఆంత్రాక్నోస్ వంటి ఫంగల్ ఇన్ఫెక్షన్లను నివారించడానికి పలుచన చేసిన పుల్లటి మజ్జిగను పిచికారీ చేయండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 4: కోత',
+                    steps: [
+                        { title: 'సమయం', details: 'మార్కెట్ అవసరాన్ని బట్టి పచ్చి మరియు పండిన దశలలో కోయవచ్చు.' },
+                        { title: 'విధానం', details: 'మిరపకాయలను వాటి కాడలతో సహా కోయాలి. ఎర్ర మిరపకాయలను పెళుసుగా అయ్యే వరకు ఎండలో ఆరబెట్టాలి.' },
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'turmeric',
+            name: 'పసుపు',
+            teluguName: 'Turmeric',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'దశ 1: నాటడానికి ముందు',
+                    steps: [
+                        { title: 'భూమి తయారీ', details: '15 సెం.మీ ఎత్తు మరియు 1 మీ వెడల్పుతో ఎత్తైన మడులను సిద్ధం చేయండి. నేల మెత్తగా మరియు గడ్డలు లేకుండా ఉండేలా చూసుకోండి.' },
+                        { title: 'సమృద్ధి', details: 'నాటడానికి ముందు మడులలో ఘనజీవామృతం వేయండి.' },
+                        { title: 'విత్తన శుద్ధి', details: 'విత్తన దుంపలను బీజామృతంతో శుద్ధి చేయండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 2: నాటడం మరియు పెరుగుదల',
+                    steps: [
+                        { title: 'నాటడం', details: '30x20 సెం.మీ దూరంలో మడులలో దుంపలను నాటాలి.' },
+                        { title: 'ఆచ్ఛాదన', details: 'దుంపలను ఎండ నుండి రక్షించడానికి మరియు తేమను నిలుపుకోవడానికి నాటిన వెంటనే ఆచ్ఛాదన అవసరం.' },
+                        { title: 'జీవామృతం', details: 'నెలకు ఒకసారి జీవామృతం అందించండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 3: తెగుళ్ల నిర్వహణ',
+                    steps: [
+                        { title: 'దుంప కుళ్ళు', details: 'కుళ్ళును నివారించడానికి అద్భుతమైన డ్రైనేజీని నిర్ధారించుకోండి. నేలను జీవామృతంతో తడపడం సహాయపడుతుంది.' },
+                        { title: 'ఆకుమచ్చ తెగులు', details: 'ఆకుమచ్చ వ్యాధులను నిర్వహించడానికి పుల్లటి మజ్జిగ ద్రావణాన్ని పిచికారీ చేయండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 4: కోత',
+                    steps: [
+                        { title: 'సమయం', details: 'ఆకులు మరియు కాండం పసుపు రంగులోకి మారి ఎండిపోయినప్పుడు, సాధారణంగా నాటిన 7-9 నెలలకు కోయాలి.' },
+                        { title: 'విధానం', details: 'దుంపలను జాగ్రత్తగా తవ్వాలి. తల్లి దుంపలను పిల్ల దుంపల నుండి వేరు చేయండి.' },
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'banana',
+            name: 'అరటి',
+            teluguName: 'Banana',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'దశ 1: నాటడం',
+                    steps: [
+                        { title: 'గుంత తయారీ', details: '45x45x45 సెం.మీ గుంతలు తవ్వాలి. వాటిని పైమట్టి మరియు ఘనజీవామృతంతో నింపాలి.' },
+                        { title: 'పిలకల శుద్ధి', details: 'నాటడానికి ముందు పిలకలను బీజామృతం ద్రావణంలో ముంచి శుద్ధి చేయాలి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 2: పెరుగుదల మరియు నిర్వహణ',
+                    steps: [
+                        { title: 'జీవామృతం', details: 'అరటికి ఎక్కువ పోషకాలు అవసరం. ప్రతి 15 రోజులకు జీవామృతం అందించండి.' },
+                        { title: 'ఆచ్ఛాదన', details: 'తేమను నిలుపుకోవడానికి మరియు సేంద్రియ పదార్థాన్ని అందించడానికి మొక్క చుట్టూ మందపాటి ఆచ్ఛాదన వేయండి.' },
+                        { title: 'పిలకల తొలగింపు', details: 'ప్రధాన మొక్కకు మద్దతుగా అనవసరమైన పిలకలను క్రమం తప్పకుండా తొలగించండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 3: తెగుళ్ల నిర్వహణ',
+                    steps: [
+                        { title: 'దుంప తొలిచే పురుగు', details: 'మొక్క పాదును శుభ్రంగా ఉంచండి. జీవామృతంతో తడపడం నేల ఆరోగ్యాన్ని నిర్వహించడానికి సహాయపడుతుంది.' },
+                        { title: 'ఆకుమచ్చ (సిగటోకా)', details: 'ప్రభావిత ఆకులను తొలగించి కాల్చివేయండి. పుల్లటి మజ్జిగ ద్రావణాన్ని పిచికారీ చేయండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 4: కోత',
+                    steps: [
+                        { title: 'సమయం', details: 'పండ్లు లావుగా మరియు ముదురు ఆకుపచ్చ నుండి లేత ఆకుపచ్చ రంగులోకి మారినప్పుడు గెల కోయాలి.' },
+                        { title: 'విధానం', details: 'పట్టుకోవడానికి పొడవైన కాడను వదిలి గెలను మొక్క నుండి కోయాలి.' },
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'mango',
+            name: 'మామిడి',
+            teluguName: 'Mango',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'దశ 1: నాటడం (కొత్త తోటలు)',
+                    steps: [
+                        { title: 'గుంత తయారీ', details: '1x1x1 మీటర్ల గుంతలు తవ్వాలి. వాటిని పైమట్టి మరియు ఘనజీవామృతంతో నింపి స్థిరపడనివ్వాలి.' },
+                        { title: 'నాటడం', details: 'గుంత మధ్యలో మొక్కను నాటాలి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 2: తోట నిర్వహణ',
+                    steps: [
+                        { title: 'జీవామృతం', details: 'చెట్టు పాదుకు, ముఖ్యంగా వర్షాకాలానికి ముందు మరియు తర్వాత, మరియు పూతకు ముందు జీవామృతం అందించండి.' },
+                        { title: 'ఆచ్ఛాదన', details: 'చెట్టు పాదును ఏడాది పొడవునా ఆచ్ఛాదనతో కప్పి ఉంచండి.' },
+                        { title: 'కొమ్మల కత్తిరింపు', details: 'కోత తర్వాత ఎండిన లేదా వ్యాధి సోకిన కొమ్మలను కత్తిరించండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 3: తెగుళ్ల నిర్వహణ',
+                    steps: [
+                        { title: 'హాపర్స్ మరియు పిండి నల్లి', details: 'హాపర్స్‌ను నిర్వహించడానికి పూత దశలో నీమాస్త్రం పిచికారీ చేయండి. పిండి నల్లిని నివారించడానికి పాదును శుభ్రంగా ఉంచండి.' },
+                        { title: 'పండు ఈగ', details: 'పండు ఈగలను గమనించడానికి మరియు పట్టుకోవడానికి ఫెరోమోన్ ఉచ్చులు వాడండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 4: కోత',
+                    steps: [
+                        { title: 'సమయం', details: 'పండ్లు శారీరకంగా పక్వానికి వచ్చినప్పుడు కోయాలి (కాడ దగ్గర "భుజం" చదునుగా మారుతుంది).' },
+                        { title: 'విధానం', details: 'పాలు కారకుండా ఉండటానికి సుమారు 2-3 సెం.మీ కాడతో కోయాలి.' },
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'lemon',
+            name: 'నిమ్మ',
+            teluguName: 'Lemon',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'దశ 1: నాటడం',
+                    steps: [
+                        { title: 'గుంత తయారీ', details: '60x60x60 సెం.మీ గుంతలు సిద్ధం చేయండి. మట్టి మరియు ఘనజీవామృతంతో నింపండి.' },
+                        { title: 'నాటడం', details: 'వర్షాకాలంలో మొక్కలను నాటాలి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 2: నిర్వహణ',
+                    steps: [
+                        { title: 'జీవామృతం', details: 'ప్రతి నెలా మొక్క పాదుకు జీవామృతం అందించండి.' },
+                        { title: 'ఆచ్ఛాదన', details: 'తేమను నిలుపుకోవడానికి మరియు కలుపును నియంత్రించడానికి పాదును ఆచ్ఛాదన చేయండి.' },
+                        { title: 'కొమ్మల కత్తిరింపు', details: 'కొత్త పెరుగుదలను ప్రోత్సహించడానికి కోత తర్వాత కొమ్మలను తేలికగా కత్తిరించండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 3: తెగుళ్ల నిర్వహణ',
+                    steps: [
+                        { title: 'ఆకు తొలిచే పురుగు మరియు అఫిడ్స్', details: 'ఈ పురుగులను నియంత్రించడానికి వేప నూనె లేదా నీమాస్త్రం పిచికారీ చేయండి.' },
+                        { title: 'బంక తెగులు', details: 'మంచి డ్రైనేజీని నిర్ధారించుకోండి మరియు బెరడుకు గాయం కాకుండా చూడండి. ప్రధాన కాండం నుండి మట్టిని దూరంగా ఉంచండి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 4: కోత',
+                    steps: [
+                        { title: 'సమయం', details: 'పండ్లు పూర్తిగా పెరిగి ముదురు ఆకుపచ్చ నుండి మెరిసే లేత ఆకుపచ్చ లేదా పసుపు రంగులోకి మారినప్పుడు కోయాలి.' },
+                        { title: 'విధానం', details: 'మొక్కకు నష్టం కలగకుండా పండ్లను జాగ్రత్తగా కోయాలి.' },
                     ]
                 }
             ]

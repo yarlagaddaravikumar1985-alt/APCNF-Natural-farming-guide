@@ -27,7 +27,7 @@ const App: React.FC = () => {
       case 'home':
         return <Home setView={setCurrentView} />;
       case 'learn':
-        return <LearnNaturalFarming />;
+        return <LearnNaturalFarming setView={setCurrentView} />;
       case 'inputs':
         return <NaturalInputs />;
       case 'ask':
@@ -35,9 +35,9 @@ const App: React.FC = () => {
       case 'myCrops':
         return <MyCrops />;
       case 'pests':
-        return <PestSolutions />;
+        return <PestSolutions setView={setCurrentView} />;
       case 'soil':
-        return <SoilHealth />;
+        return <SoilHealth setView={setCurrentView} />;
       case 'community':
         return <Community />;
       case 'settings':

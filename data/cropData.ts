@@ -44,9 +44,11 @@ const cropDataContent: Record<Language, Crop[]> = {
                 {
                     title: 'Phase 3: Pest & Disease Management',
                     steps: [
-                        { title: 'Neemastram', details: 'For sucking pests and leaf folders, spray Neemastram (5 litres per 100 litres of water) as a preventive measure.' },
-                        { title: 'Agniastram', details: 'For stem borer and other more resilient pests, use Agniastram if Neemastram is not effective.' },
-                        { title: 'Water Management (Waaphasa)', details: 'Avoid water stagnation. Irrigate the field to maintain soil moisture, allowing for proper aeration (Waaphasa).' },
+                        { title: 'Sucking Pests & Leaf Folder', details: 'As a preventive measure, spray Neemastram or Brahmastram.' },
+                        { title: 'Stem Borer', details: 'Install pheromone traps to monitor. For infestations, use Agniastram.' },
+                        { title: 'Blast Disease (Aggi Tegulu)', details: 'Spray Ginger-Garlic-Chilli extract as a preventive measure.' },
+                        { title: 'Bacterial Leaf Blight', details: 'Spray Sour Buttermilk solution to manage the disease.' },
+                        { title: 'Water Management (Waaphasa)', details: 'Avoid water stagnation. Irrigate the field to maintain soil moisture, allowing for proper aeration (Waaphasa), which strengthens plants against pests.' },
                     ],
                     teachingPoints: [
                         "Prevention is better than cure; use pest repellents before attacks.",
@@ -78,7 +80,7 @@ const cropDataContent: Record<Language, Crop[]> = {
                     title: 'Phase 1: Pre-Sowing',
                     steps: [
                         { title: 'Land Preparation', details: 'The soil should be well-drained and friable. One deep ploughing followed by 2-3 harrowings is sufficient.' },
-                        { title: 'Enrichment', details: 'Apply 400 kg of Ghanajeevamrutham per acre during the final ploughing to enrich the soil.' },
+                        { title: 'Enrichment', details: 'Apply 400 kg of Ghanajeevamrutham per acre during the final ploughing to enrich the soil and help manage root grubs.' },
                         { title: 'Seed Treatment (Beejamrutham)', details: 'Treat shelled kernels with Beejamrutham. Ensure a thin, uniform coating and dry in the shade before sowing.' },
                     ],
                     teachingPoints: [
@@ -102,9 +104,10 @@ const cropDataContent: Record<Language, Crop[]> = {
                 {
                     title: 'Phase 3: Pest & Disease Management',
                     steps: [
-                        { title: 'Leaf Miner/Sucking Pests', details: 'Spray Neemastram or Brahmastram as a preventive measure.' },
-                        { title: 'Tikka Leaf Spot', details: 'For fungal diseases like Tikka leaf spot, spray sour buttermilk solution (5 litres in 100 litres of water).' },
-                        { title: 'Waaphasa', details: 'Ensure proper drainage to avoid waterlogging, which can cause root rot. Maintain soil aeration.' },
+                        { title: 'Sucking Pests (Aphids, Jassids)', details: 'Spray Neemastram as a preventive measure.' },
+                        { title: 'Leaf Miner / Spodoptera', details: 'Install pheromone traps to monitor. If infestation increases, spray Brahmastram or Dashaparni Kashayam.' },
+                        { title: 'Tikka Leaf Spot', details: 'For this common fungal disease, spray Sour Buttermilk solution (5 litres in 100 litres of water).' },
+                        { title: 'Waaphasa', details: 'Ensure proper drainage to avoid waterlogging, which can cause collar rot and other fungal issues. Maintain soil aeration.' },
                     ],
                     teachingPoints: [
                         "Sour buttermilk is an effective, low-cost fungicide.",
@@ -614,9 +617,11 @@ const cropDataContent: Record<Language, Crop[]> = {
                 {
                     title: 'దశ 3: తెగులు & వ్యాధి నిర్వహణ',
                     steps: [
-                        { title: 'నీమాస్త్రం', details: 'రసం పీల్చే పురుగులు మరియు ఆకు ముడత పురుగుల నివారణకు నీమాస్త్రం (100 లీటర్ల నీటికి 5 లీటర్లు) పిచికారీ చేయాలి.' },
-                        { title: 'అగ్ని అస్త్రం', details: 'కాండం తొలిచే పురుగు మరియు ఇతర నిరోధక పురుగులకు, నీమాస్త్రం ప్రభావవంతం కాకపోతే అగ్ని అస్త్రం వాడాలి.' },
-                        { title: 'నీటి యాజమాన్యం (వాఫస)', details: 'నీరు నిలిచిపోకుండా చూడాలి. సరైన గాలి ప్రసరణ (వాఫస) కోసం తేమను నిర్వహించడానికి పొలానికి నీరు పెట్టాలి.' },
+                        { title: 'రసం పీల్చే పురుగులు & ఆకు ముడత', details: 'నివారణ చర్యగా నీమాస్త్రం లేదా బ్రహ్మాస్త్రం పిచికారీ చేయాలి.' },
+                        { title: 'కాండం తొలిచే పురుగు', details: 'లింగాకర్షక బుట్టలను ఏర్పాటు చేయాలి. ముట్టడికి, అగ్నిఅస్త్రం వాడాలి.' },
+                        { title: 'అగ్గి తెగులు', details: 'నివారణ చర్యగా అల్లం-వెల్లుల్లి-పచ్చిమిర్చి కషాయం పిచికారీ చేయాలి.' },
+                        { title: 'బాక్టీరియా ఆకు ఎండు తెగులు', details: 'వ్యాధిని నిర్వహించడానికి పుల్లటి మజ్జిగ ద్రావణాన్ని పిచికారీ చేయాలి.' },
+                        { title: 'నీటి యాజమాన్యం (వాఫస)', details: 'నీరు నిలిచిపోకుండా చూడాలి. పురుగుల నుండి మొక్కలను బలపరిచే సరైన గాలి ప్రసరణ (వాఫస) కోసం తేమను నిర్వహించడానికి పొలానికి నీరు పెట్టాలి.' },
                     ],
                     teachingPoints: [
                         "నివారణ చికిత్స కంటే మేలు; పురుగుల దాడికి ముందే నివారణ మందులు వాడండి.",
@@ -648,7 +653,7 @@ const cropDataContent: Record<Language, Crop[]> = {
                     title: 'దశ 1: విత్తడానికి ముందు',
                     steps: [
                         { title: 'భూమి తయారీ', details: 'నేల బాగా నీరు ఇంకిపోయేదిగా, మెత్తగా ఉండాలి. ఒక లోతైన దుక్కి, 2-3 సార్లు గుంటక కొట్టడం సరిపోతుంది.' },
-                        { title: 'సమృద్ధి', details: 'చివరి దుక్కిలో ఎకరానికి 400 కిలోల ఘనజీవామృతం వేసి నేలను సమృద్ధి చేయాలి.' },
+                        { title: 'సమృద్ధి', details: 'చివరి దుక్కిలో ఎకరానికి 400 కిలోల ఘనజీవామృతం వేసి నేలను సమృద్ధి చేయాలి మరియు వేరు పురుగులను నిర్వహించడానికి సహాయపడుతుంది.' },
                         { title: 'విత్తన శుద్ధి (బీజామృతం)', details: 'విత్తనాలకు బీజామృతం పట్టించి, నీడలో ఆరబెట్టి విత్తుకోవాలి.' },
                     ],
                      teachingPoints: [
@@ -672,9 +677,10 @@ const cropDataContent: Record<Language, Crop[]> = {
                 {
                     title: 'దశ 3: తెగులు & వ్యాధి నిర్వహణ',
                     steps: [
-                        { title: 'ఆకు తొలిచే/రసం పీల్చే పురుగులు', details: 'నివారణ చర్యగా నీమాస్త్రం లేదా బ్రహ్మాస్త్రం పిచికారీ చేయాలి.' },
-                        { title: 'టిక్కా ఆకుమచ్చ తెగులు', details: 'టిక్కా ఆకుమచ్చ వంటి ఫంగల్ వ్యాధులకు, పుల్లటి మజ్జిగ ద్రావణం (100 లీటర్ల నీటికి 5 లీటర్లు) పిచికారీ చేయాలి.' },
-                        { title: 'వాఫస', details: 'వేరుకుళ్ళుకు కారణమయ్యే నీటి నిల్వను నివారించడానికి సరైన డ్రైనేజీని నిర్ధారించుకోండి. నేల గాలి ప్రసరణను నిర్వహించండి.' },
+                        { title: 'రసం పీల్చే పురుగులు (అఫిడ్స్, జాసిడ్స్)', details: 'నివారణ చర్యగా నీమాస్త్రం పిచికారీ చేయాలి.' },
+                        { title: 'ఆకు తొలిచే పురుగు / స్పోడోప్టెరా', details: 'పర్యవేక్షణకు లింగాకర్షక బుట్టలను ఏర్పాటు చేయండి. ముట్టడి పెరిగితే, బ్రహ్మాస్త్రం లేదా దశపర్ణి కషాయం పిచికారీ చేయండి.' },
+                        { title: 'టిక్కా ఆకుమచ్చ తెగులు', details: 'ఈ సాధారణ ఫంగల్ వ్యాధికి, పుల్లటి మజ్జిగ ద్రావణం (100 లీటర్ల నీటికి 5 లీటర్లు) పిచికారీ చేయాలి.' },
+                        { title: 'వాఫస', details: 'కంఠ కుళ్ళు మరియు ఇతర ఫంగల్ సమస్యలకు కారణమయ్యే నీటి నిల్వను నివారించడానికి సరైన డ్రైనేజీని నిర్ధారించుకోండి. నేల గాలి ప్రసరణను నిర్వహించండి.' },
                     ],
                     teachingPoints: [
                         "పుల్లటి మజ్జిగ ఒక ప్రభావవంతమైన, తక్కువ-ఖర్చు ఫంగిసైడ్.",

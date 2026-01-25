@@ -2,11 +2,16 @@
 import React from 'react';
 import { pillarsData } from '../data/pillarsData';
 import { useLanguage } from '../contexts/LanguageContext';
-import { SpeakerIcon } from './icons';
+import { SpeakerIcon, ArrowLeftIcon } from './icons';
 import { getLangCode } from '../services/speechService';
 import { useAudio } from '../contexts/AudioContext';
+import type { View } from '../types';
 
-const LearnNaturalFarming: React.FC = () => {
+interface LearnNaturalFarmingProps {
+  setView: (view: View) => void;
+}
+
+const LearnNaturalFarming: React.FC<LearnNaturalFarmingProps> = ({ setView }) => {
   const { language, t } = useLanguage();
   const { speak } = useAudio();
   const currentItems = pillarsData[language];
@@ -14,6 +19,11 @@ const LearnNaturalFarming: React.FC = () => {
 
   return (
     <div>
+      <button onClick={() => setView('home')} className="flex items-center text-brand-green font-semibold mb-6 hover:underline">
+        <ArrowLeftIcon className="w-5 h-5 mr-2" />
+        {t('back_to_home')}
+      </button>
+
       <h2 className="text-3xl font-bold text-center text-brand-green mb-6">{t('learn_title')}</h2>
       <div className="space-y-6">
         {currentItems.map((item) => (

@@ -1,3 +1,4 @@
+
 import type { Preparation } from '../types';
 
 type Language = 'en' | 'te' | 'hi';
@@ -65,6 +66,108 @@ const preparationsData: PreparationData = {
                 { title: 'Step 5: Store & Apply', description: 'Once completely dry, crush it into a powder. Store it in a cool, dry place. Apply to the soil during land preparation.' },
             ],
         },
+        {
+            id: 'neemastram',
+            name: 'Neemastram',
+            description: 'A powerful, broad-spectrum pest repellent effective against sucking pests and small caterpillars.',
+            ingredients: [
+                { name: 'Neem leaves or seed powder', quantity: '5 Kg' },
+                { name: 'Cow Urine (Desi)', quantity: '5 Litres' },
+                { name: 'Cow Dung (Desi)', quantity: '2 Kg' },
+                { name: 'Water', quantity: '100 Litres' },
+            ],
+            steps: [
+                { title: 'Step 1: Mix Ingredients', description: 'Mix neem leaves/powder, cow urine, and cow dung in a large drum with 100 litres of water.' },
+                { title: 'Step 2: Ferment', description: 'Stir the solution well and let it ferment for 24 to 48 hours, covered with a cloth.' },
+                { title: 'Step 3: Filter & Use', description: 'Filter the solution through a fine cloth. It is now ready to be sprayed on crops.' },
+                { title: 'Step 4: Application', description: 'Spray during morning or evening hours. It is effective for managing a wide range of pests as a preventive measure.' },
+            ],
+        },
+        {
+            id: 'brahmastram',
+            name: 'Brahmastram',
+            description: 'A more potent pest repellent for controlling larger caterpillars and more resilient pests.',
+            ingredients: [
+                { name: 'Neem leaves paste', quantity: '3 Kg' },
+                { name: 'Custard Apple leaves paste', quantity: '2 Kg' },
+                { name: 'Papaya leaves paste', quantity: '2 Kg' },
+                { name: 'Pomegranate leaves paste', quantity: '2 Kg' },
+                { name: 'Guava leaves paste', quantity: '2 Kg' },
+                { name: 'Cow Urine (Desi)', quantity: '10 Litres' },
+            ],
+            steps: [
+                { title: 'Step 1: Mix Pastes', description: 'Mix all the different leaf pastes into 10 litres of cow urine in a large pot.' },
+                { title: 'Step 2: Boil Solution', description: 'Boil the mixture 4-5 times with pauses in between, until the volume is reduced by half.' },
+                { title: 'Step 3: Cool & Filter', description: 'Let the solution cool completely for 48 hours. After cooling, filter it through a fine cloth.' },
+                { title: 'Step 4: Store & Use', description: 'Store in a bottle in a cool, dark place. Can be stored for up to 6 months. For application, mix 2-3 litres of Brahmastram in 100 litres of water for one acre.' },
+            ],
+        },
+        {
+            id: 'agniastram',
+            name: 'Agniastram',
+            description: 'A very strong pest repellent, used for severe infestations of leaf rollers, stem borers, and fruit borers.',
+            ingredients: [
+                { name: 'Cow Urine (Desi)', quantity: '20 Litres' },
+                { name: 'Neem leaves paste', quantity: '2 Kg' },
+                { name: 'Tobacco powder', quantity: '500 Grams' },
+                { name: 'Green Chilli paste', quantity: '500 Grams' },
+                { name: 'Garlic paste', quantity: '500 Grams' },
+            ],
+            steps: [
+                { title: 'Step 1: Combine Ingredients', description: 'Mix all the ingredients (cow urine, neem paste, tobacco, chilli, garlic) in a large clay pot.' },
+                { title: 'Step 2: Boil Solution', description: 'Bring the mixture to a boil 4 times with pauses in between.' },
+                { title: 'Step 3: Cool & Ferment', description: 'Let the mixture cool down and ferment for 48 hours. Keep it covered.' },
+                { title: 'Step 4: Filter & Use', description: 'Filter the solution with a fine cloth. For application, mix 2-3 litres of Agniastram with 100 litres of water and spray on one acre.' },
+            ],
+        },
+        {
+            id: 'dashaparni',
+            name: 'Dashaparni Kashayam',
+            description: 'A decoction of ten different leaves, acting as a potent, broad-spectrum pest and disease controller.',
+            ingredients: [
+                { name: '10 types of bitter leaves (e.g., Neem, Pongamia, Custard Apple, Papaya, etc.)', quantity: '2 Kg each' },
+                { name: 'Green Chilli paste', quantity: '500 Grams' },
+                { name: 'Garlic paste', quantity: '500 Grams' },
+                { name: 'Cow Urine (Desi)', quantity: '10 Litres' },
+                { name: 'Water', quantity: '200 Litres' },
+            ],
+            steps: [
+                { title: 'Step 1: Prepare Leaves', description: 'Crush the 20 kg of assorted leaves.' },
+                { title: 'Step 2: Mix all Ingredients', description: 'In a 200-litre drum, add the crushed leaves, chilli paste, garlic paste, and cow urine. Fill the rest of the drum with water.' },
+                { title: 'Step 3: Ferment', description: 'Let the mixture ferment for one month. Stir it daily in a clockwise direction.' },
+                { title: 'Step 4: Filter & Use', description: 'After one month, filter the solution. For application, mix 5-7 litres of the extract in 100 litres of water and spray over one acre.' },
+            ],
+        },
+        {
+            id: 'sour_buttermilk',
+            name: 'Sour Buttermilk Spray',
+            description: 'An effective fungicide for controlling powdery mildew and other fungal diseases.',
+            ingredients: [
+                { name: 'Sour Buttermilk (5-7 days old)', quantity: '5 Litres' },
+                { name: 'Water', quantity: '100 Litres' },
+            ],
+            steps: [
+                { title: 'Step 1: Mix', description: 'Mix the sour buttermilk thoroughly with 100 litres of water.' },
+                { title: 'Step 2: Filter', description: 'Filter the solution through a fine cloth to prevent sprayer nozzle blockage.' },
+                { title: 'Step 3: Application', description: 'Spray on the affected plants, ensuring good coverage on the leaves.' },
+            ],
+        },
+        {
+            id: 'ginger_garlic_chilli',
+            name: 'Ginger-Garlic-Chilli Extract',
+            description: 'A potent extract used to prevent and control fungal diseases like Blast disease in paddy.',
+            ingredients: [
+                { name: 'Ginger', quantity: '250 Grams' },
+                { name: 'Garlic', quantity: '500 Grams' },
+                { name: 'Green Chilli', quantity: '250 Grams' },
+                 { name: 'Water', quantity: '6 Litres' },
+            ],
+            steps: [
+                { title: 'Step 1: Grind', description: 'Grind ginger, garlic, and green chillies into a very fine paste.' },
+                { title: 'Step 2: Mix with Water', description: 'Mix the paste with 6 litres of water and let it sit overnight.' },
+                { title: 'Step 3: Filter & Use', description: 'The next day, filter the solution through a cloth. For application, dilute 1 litre of this extract in 100 litres of water and spray.' },
+            ],
+        },
     ],
     te: [
         {
@@ -122,6 +225,108 @@ const preparationsData: PreparationData = {
                 { title: 'దశ 3: బాగా కలపండి', description: 'గుప్పెడు మట్టిని వేసి, అన్నింటినీ బాగా కలిపి ఒకేలాంటి కుప్పగా చేయండి.' },
                 { title: 'దశ 4: ఆరబెట్టండి', description: 'కుప్పను కప్పి 24 నుండి 48 గంటలు పులియబెట్టండి. ఆ తర్వాత, 10-15 రోజులు నీడలో ఆరబెట్టండి, క్రమానుగతంగా కలుపుతూ ఉండండి.' },
                 { title: 'దశ 5: నిల్వ & వాడకం', description: 'పూర్తిగా ఆరిన తర్వాత, దానిని పొడిగా చేయండి. చల్లని, పొడి ప్రదేశంలో నిల్వ చేయండి. భూమి తయారీ సమయంలో నేలకు అందించండి.' },
+            ],
+        },
+        {
+            id: 'neemastram',
+            name: 'నీమాస్త్రం',
+            description: 'రసం పీల్చే పురుగులు మరియు చిన్న గొంగళి పురుగులకు వ్యతిరేకంగా పనిచేసే శక్తివంతమైన, విస్తృత-శ్రేణి పురుగుల వికర్షకం.',
+            ingredients: [
+                { name: 'వేప ఆకులు లేదా గింజల పొడి', quantity: '5 కిలోలు' },
+                { name: 'దేశీ ఆవు మూత్రం', quantity: '5 లీటర్లు' },
+                { name: 'దేశీ ఆవు పేడ', quantity: '2 కిలోలు' },
+                { name: 'నీరు', quantity: '100 లీటర్లు' },
+            ],
+            steps: [
+                { title: 'దశ 1: పదార్థాలను కలపండి', description: 'వేప ఆకులు/పొడి, ఆవు మూత్రం, మరియు ఆవు పేడను 100 లీటర్ల నీటితో ఒక పెద్ద డ్రమ్ములో కలపండి.' },
+                { title: 'దశ 2: పులియబెట్టండి', description: 'ద్రావణాన్ని బాగా కలిపి, గుడ్డతో కప్పి 24 నుండి 48 గంటలు పులియబెట్టండి.' },
+                { title: 'దశ 3: వడపోసి వాడండి', description: 'ద్రావణాన్ని సన్నని గుడ్డతో వడపోయండి. ఇది ఇప్పుడు పంటలపై పిచికారీ చేయడానికి సిద్ధంగా ఉంది.' },
+                { title: 'దశ 4: వాడకం', description: 'ఉదయం లేదా సాయంత్రం వేళల్లో పిచికారీ చేయండి. ఇది నివారణ చర్యగా అనేక రకాల పురుగులను నిర్వహించడానికి ప్రభావవంతంగా ఉంటుంది.' },
+            ],
+        },
+        {
+            id: 'brahmastram',
+            name: 'బ్రహ్మాస్త్రం',
+            description: 'పెద్ద గొంగళి పురుగులు మరియు మరింత నిరోధక పురుగులను నియంత్రించడానికి మరింత శక్తివంతమైన పురుగుల వికర్షకం.',
+            ingredients: [
+                { name: 'వేపాకు ముద్ద', quantity: '3 కిలోలు' },
+                { name: 'సీతాఫలం ఆకు ముద్ద', quantity: '2 కిలోలు' },
+                { name: 'బొప్పాయి ఆకు ముద్ద', quantity: '2 కిలోలు' },
+                { name: 'దానిమ్మ ఆకు ముద్ద', quantity: '2 కిలోలు' },
+                { name: 'జామ ఆకు ముద్ద', quantity: '2 కిలోలు' },
+                { name: 'దేశీ ఆవు మూత్రం', quantity: '10 లీటర్లు' },
+            ],
+            steps: [
+                { title: 'దశ 1: ముద్దలను కలపండి', description: 'అన్ని రకాల ఆకుల ముద్దలను 10 లీటర్ల ఆవు మూత్రంలో ఒక పెద్ద కుండలో కలపండి.' },
+                { title: 'దశ 2: ద్రావణాన్ని మరిగించండి', description: 'ఈ మిశ్రమాన్ని మధ్యమధ్యలో ఆపుతూ 4-5 సార్లు మరిగించండి, పరిమాణం సగానికి తగ్గే వరకు.' },
+                { title: 'దశ 3: చల్లార్చి వడపోయండి', description: 'ద్రావణాన్ని 48 గంటల పాటు పూర్తిగా చల్లారనివ్వండి. చల్లారిన తర్వాత, సన్నని గుడ్డతో వడపోయండి.' },
+                { title: 'దశ 4: నిల్వ & వాడకం', description: 'చల్లని, చీకటి ప్రదేశంలో ఒక సీసాలో నిల్వ చేయండి. 6 నెలల వరకు నిల్వ ఉంటుంది. వాడటానికి, ఎకరాకు 2-3 లీటర్ల బ్రహ్మాస్త్రాన్ని 100 లీటర్ల నీటిలో కలపండి.' },
+            ],
+        },
+        {
+            id: 'agniastram',
+            name: 'అగ్నిఅస్త్రం',
+            description: 'ఆకు ముడతలు, కాండం తొలిచే పురుగులు, మరియు పండు తొలిచే పురుగుల తీవ్రమైన ముట్టడికి వాడే చాలా బలమైన పురుగుల వికర్షకం.',
+            ingredients: [
+                { name: 'దేశీ ఆవు మూత్రం', quantity: '20 లీటర్లు' },
+                { name: 'వేపాకు ముద్ద', quantity: '2 కిలోలు' },
+                { name: 'పొగాకు పొడి', quantity: '500 గ్రాములు' },
+                { name: 'పచ్చిమిర్చి ముద్ద', quantity: '500 గ్రాములు' },
+                { name: 'వెల్లుల్లి ముద్ద', quantity: '500 గ్రాములు' },
+            ],
+            steps: [
+                { title: 'దశ 1: పదార్థాలను కలపండి', description: 'అన్ని పదార్థాలను (ఆవు మూత్రం, వేప ముద్ద, పొగాకు, మిర్చి, వెల్లుల్లి) ఒక పెద్ద మట్టి కుండలో కలపండి.' },
+                { title: 'దశ 2: ద్రావణాన్ని మరిగించండి', description: 'మిశ్రమాన్ని మధ్యమధ్యలో ఆపుతూ 4 సార్లు మరిగించండి.' },
+                { title: 'దశ 3: చల్లార్చి పులియబెట్టండి', description: 'మిశ్రమాన్ని చల్లార్చి 48 గంటల పాటు పులియబెట్టండి. దానిని కప్పి ఉంచండి.' },
+                { title: 'దశ 4: వడపోసి వాడండి', description: 'ద్రావణాన్ని సన్నని గుడ్డతో వడపోయండి. వాడటానికి, ఎకరాకు 2-3 లీటర్ల అగ్నిఅస్త్రాన్ని 100 లీటర్ల నీటితో కలిపి పిచికారీ చేయండి.' },
+            ],
+        },
+        {
+            id: 'dashaparni',
+            name: 'దశపర్ణి కషాయం',
+            description: 'పది రకాల ఆకుల కషాయం, ఇది ఒక శక్తివంతమైన, విస్తృత-శ్రేణి పురుగు మరియు వ్యాధి నియంత్రకం.',
+            ingredients: [
+                { name: '10 రకాల చేదు ఆకులు (ఉదా. వేప, కానుగ, సీతాఫలం, బొప్పాయి, మొదలైనవి)', quantity: 'ఒక్కొక్కటి 2 కిలోలు' },
+                { name: 'పచ్చిమిర్చి ముద్ద', quantity: '500 గ్రాములు' },
+                { name: 'వెల్లుల్లి ముద్ద', quantity: '500 గ్రాములు' },
+                { name: 'దేశీ ఆవు మూత్రం', quantity: '10 లీటర్లు' },
+                { name: 'నీరు', quantity: '200 లీటర్లు' },
+            ],
+            steps: [
+                { title: 'దశ 1: ఆకులను సిద్ధం చేయండి', description: 'సేకరించిన 20 కిలోల వివిధ రకాల ఆకులను దంచండి.' },
+                { title: 'దశ 2: అన్ని పదార్థాలను కలపండి', description: '200 లీటర్ల డ్రమ్ములో, దంచిన ఆకులు, మిర్చి ముద్ద, వెల్లుల్లి ముద్ద, మరియు ఆవు మూత్రం కలపండి. మిగిలిన డ్రమ్మును నీటితో నింపండి.' },
+                { title: 'దశ 3: పులియబెట్టండి', description: 'మిశ్రమాన్ని ఒక నెల పాటు పులియబెట్టండి. ప్రతిరోజూ సవ్యదిశలో కలపండి.' },
+                { title: 'దశ 4: వడపోసి వాడండి', description: 'ఒక నెల తర్వాత, ద్రావణాన్ని వడపోయండి. వాడటానికి, ఎకరాకు 5-7 లీటర్ల కషాయాన్ని 100 లీటర్ల నీటిలో కలిపి పిచికారీ చేయండి.' },
+            ],
+        },
+        {
+            id: 'sour_buttermilk',
+            name: 'పుల్లటి మజ్జిగ ద్రావణం',
+            description: 'బూడిద తెగులు మరియు ఇతర ఫంగల్ వ్యాధులను నియంత్రించడానికి ప్రభావవంతమైన శిలీంద్రనాశిని.',
+            ingredients: [
+                { name: 'పుల్లటి మజ్జిగ (5-7 రోజులు పాతది)', quantity: '5 లీటర్లు' },
+                { name: 'నీరు', quantity: '100 లీటర్లు' },
+            ],
+            steps: [
+                { title: 'దశ 1: కలపండి', description: 'పుల్లటి మజ్జిగను 100 లీటర్ల నీటితో బాగా కలపండి.' },
+                { title: 'దశ 2: వడపోయండి', description: 'స్ప్రేయర్ నాజిల్ మూసుకుపోకుండా ఉండటానికి ద్రావణాన్ని సన్నని గుడ్డతో వడపోయండి.' },
+                { title: 'దశ 3: వాడకం', description: 'వ్యాధి సోకిన మొక్కలపై, ఆకులపై బాగా కవరేజ్ అయ్యేలా పిచికారీ చేయండి.' },
+            ],
+        },
+        {
+            id: 'ginger_garlic_chilli',
+            name: 'అల్లం-వెల్లుల్లి-పచ్చిమిర్చి కషాయం',
+            description: 'వరిలో అగ్గి తెగులు వంటి ఫంగల్ వ్యాధులను నివారించడానికి మరియు నియంత్రించడానికి వాడే శక్తివంతమైన కషాయం.',
+            ingredients: [
+                { name: 'అల్లం', quantity: '250 గ్రాములు' },
+                { name: 'వెల్లుల్లి', quantity: '500 గ్రాములు' },
+                { name: 'పచ్చి మిర్చి', quantity: '250 గ్రాములు' },
+                 { name: 'నీరు', quantity: '6 లీటర్లు' },
+            ],
+            steps: [
+                { title: 'దశ 1: రుబ్బండి', description: 'అల్లం, వెల్లుల్లి, మరియు పచ్చి మిర్చిలను చాలా మెత్తని ముద్దగా రుబ్బండి.' },
+                { title: 'దశ 2: నీటితో కలపండి', description: 'ముద్దను 6 లీటర్ల నీటితో కలిపి రాత్రంతా నాననివ్వండి.' },
+                { title: 'దశ 3: వడపోసి వాడండి', description: 'మరుసటి రోజు, ద్రావణాన్ని గుడ్డతో వడపోయండి. వాడటానికి, ఈ కషాయంలోని 1 లీటరును 100 లీటర్ల నీటిలో కలిపి పిచికారీ చేయండి.' },
             ],
         },
     ],

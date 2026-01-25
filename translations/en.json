@@ -43,6 +43,8 @@
     "error_ask_expert": "Failed to get a response. Please try again.",
     "offline_message": "You are offline. This feature requires an internet connection.",
     "back_to_crops": "Back to All Crops",
+    "back_to_inputs": "Back to All Inputs",
+    "back_to_home": "Back to Home",
     "trainer_takeaways": "Key Takeaways for Trainers:",
     "jeevamrutham_calculator": "Jeevamrutham Calculator",
     "calc_water_amount": "Amount of Water (Litres)",

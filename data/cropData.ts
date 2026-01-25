@@ -238,6 +238,47 @@ const cropDataContent: Record<Language, Crop[]> = {
             ]
         },
         {
+            id: 'pmds',
+            name: 'PMDS (Pre-Monsoon Dry Sowing)',
+            teluguName: 'ముందస్తు వర్షాకాలపు విత్తనం',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'Phase 1: Understanding PMDS & Its Benefits',
+                    steps: [
+                        { title: 'What is PMDS?', details: 'Sowing seeds in dry soil before the monsoon starts, typically in May or early June. The seeds remain dormant until sufficient rain arrives.' },
+                        { title: 'Key Benefits', details: 'Utilizes early summer showers for germination, leads to an early harvest, helps the crop escape major pest cycles (like Maruca on pigeon pea), and often results in higher yields and better market prices.' },
+                        { title: 'Suitable Crops', details: 'Primarily used for deep-rooted, hardy crops like Pigeon Pea (Red Gram), Castor, and sometimes Cotton.' },
+                    ]
+                },
+                {
+                    title: 'Phase 2: Land Preparation (April-May)',
+                    steps: [
+                        { title: 'Deep Ploughing', details: 'Plough the land deeply after the Rabi crop harvest to open up the soil and conserve moisture from any summer showers.' },
+                        { title: 'Fine Tilth', details: 'Prepare the land to a fine tilth to ensure seeds are placed at the correct depth and have good soil contact.' },
+                        { title: 'Ghanajeevamrutham Application', details: 'Apply 400 kg of Ghanajeevamrutham per acre during the final ploughing to provide sustained nutrition.' },
+                    ]
+                },
+                {
+                    title: 'Phase 3: Seed Treatment & Sowing (May - Early June)',
+                    steps: [
+                        { title: 'Seed Selection', details: 'Choose healthy, robust seeds of a suitable variety (e.g., long-duration pigeon pea for PMDS).' },
+                        { title: 'Crucial Seed Treatment', details: 'This is the most critical step. Treat seeds thoroughly with Beejamrutham. This protects them from soil-borne fungi and pests while they lay dormant waiting for the rain.' },
+                        { title: 'Dry Sowing Method', details: 'Sow the treated seeds into the dry soil at a slightly deeper level (5-7 cm) than usual. This places them in the cooler, moisture-retentive zone of the soil.' },
+                    ]
+                },
+                {
+                    title: 'Phase 4: Post-Sowing Management',
+                    steps: [
+                        { title: 'Awaiting the Monsoon', details: 'The seeds will remain dormant and protected by the Beejamrutham coating until sufficient monsoon rain is received for germination.' },
+                        { title: 'Germination', details: 'Seeds will germinate uniformly and vigorously with the first heavy monsoon showers.' },
+                        { title: 'First Jeevamrutham Application', details: 'Apply 200 litres of Jeevamrutham per acre with the first available irrigation or during a good rain spell, about 20-25 days after germination.' },
+                        { title: 'Intercropping', details: 'PMDS is highly suitable for intercropping. After the main PMDS crop has germinated, you can sow crops like groundnut, black gram, or green gram between the rows.' },
+                    ]
+                }
+            ]
+        },
+        {
             id: 'black-gram',
             name: 'Black Gram',
             teluguName: 'మినుములు',
@@ -762,6 +803,47 @@ const cropDataContent: Record<Language, Crop[]> = {
                     steps: [
                         { title: 'సమయం', details: '70-80% కాయలు పక్వానికి వచ్చి గోధుమ రంగులోకి మారినప్పుడు కోయాలి.' },
                         { title: 'విధానం', details: 'మొక్కలను కోసి, వారం రోజులు ఎండలో ఆరబెట్టి, ఆపై విత్తనాలను వేరు చేయడానికి నూర్పిడి చేయండి.' },
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'pmds',
+            name: 'PMDS (ముందస్తు వర్షాకాలపు విత్తనం)',
+            teluguName: 'Pre-Monsoon Dry Sowing',
+            icon: LeafIcon as ComponentType<{ className?: string }>,
+            phases: [
+                {
+                    title: 'దశ 1: PMDS భావన & ప్రయోజనాలు',
+                    steps: [
+                        { title: 'PMDS అంటే ఏమిటి?', details: 'వర్షాకాలం ప్రారంభం కావడానికి ముందే, సాధారణంగా మే లేదా జూన్ ప్రారంభంలో పొడి నేలలో విత్తనాలు విత్తడం. తగినంత వర్షం అందే వరకు విత్తనాలు సుప్తావస్థలో ఉంటాయి.' },
+                        { title: 'ముఖ్య ప్రయోజనాలు', details: 'మొలకెత్తడానికి వేసవి జల్లులను ఉపయోగించుకుంటుంది, తొందరగా పంట కోతకు వస్తుంది, కందిలో మారుకా వంటి ప్రధాన తెగుళ్ల నుండి పంటను కాపాడుతుంది, మరియు తరచుగా అధిక దిగుబడులు, మంచి మార్కెట్ ధరలకు దారితీస్తుంది.' },
+                        { title: 'అనువైన పంటలు', details: 'ప్రధానంగా కంది, ఆముదం మరియు కొన్నిసార్లు పత్తి వంటి లోతైన వేర్లు గల, గట్టి పంటలకు ఉపయోగిస్తారు.' },
+                    ]
+                },
+                {
+                    title: 'దశ 2: భూమి తయారీ (ఏప్రిల్-మే)',
+                    steps: [
+                        { title: 'లోతైన దుక్కి', details: 'రబీ పంట కోత తర్వాత భూమిని లోతుగా దున్నితే, వేసవి జల్లుల నుండి తేమను నిలుపుకోవచ్చు.' },
+                        { title: 'మెత్తటి దుక్కి', details: 'విత్తనాలు సరైన లోతులో పడి, మట్టితో మంచి సంబంధం కలిగి ఉండేలా భూమిని మెత్తటి దుక్కిగా తయారు చేయాలి.' },
+                        { title: 'ఘనజీవామృతం వాడకం', details: 'స్థిరమైన పోషణను అందించడానికి చివరి దుక్కిలో ఎకరానికి 400 కిలోల ఘనజీవామృతం వేయాలి.' },
+                    ]
+                },
+                {
+                    title: 'దశ 3: విత్తన శుద్ధి & విత్తడం (మే - జూన్ ఆరంభం)',
+                    steps: [
+                        { title: 'విత్తన ఎంపిక', details: 'PMDS కొరకు అనువైన రకం (ఉదా., దీర్ఘకాలిక కంది) యొక్క ఆరోగ్యకరమైన, దృఢమైన విత్తనాలను ఎంచుకోవాలి.' },
+                        { title: 'కీలకమైన విత్తన శుద్ధి', details: 'ఇది అత్యంత కీలకమైన దశ. వర్షం కోసం ఎదురుచూస్తున్నప్పుడు విత్తనాలను నేల ద్వారా సంక్రమించే శిలీంధ్రాలు మరియు పురుగుల నుండి రక్షించడానికి బీజామృతంతో పూర్తిగా శుద్ధి చేయాలి.' },
+                        { title: 'పొడి విత్తన పద్ధతి', details: 'శుద్ధి చేసిన విత్తనాలను సాధారణం కంటే కొంచెం లోతుగా (5-7 సెం.మీ) పొడి నేలలో విత్తాలి. ఇది వాటిని చల్లగా, తేమను నిలుపుకునే జోన్‌లో ఉంచుతుంది.' },
+                    ]
+                },
+                {
+                    title: 'దశ 4: విత్తిన తర్వాత యాజమాన్యం',
+                    steps: [
+                        { title: 'వర్షాకాలం కోసం వేచి ఉండటం', details: 'మొలకెత్తడానికి తగినంత వర్షం అందే వరకు విత్తనాలు బీజామృతం పూతతో రక్షించబడి సుప్తావస్థలో ఉంటాయి.' },
+                        { title: 'అంకురోత్పత్తి', details: 'మొదటి భారీ వర్షపు జల్లులతో విత్తనాలు ఏకరీతిగా మరియు బలంగా మొలకెత్తుతాయి.' },
+                        { title: 'మొదటి జీవామృతం', details: 'అంకురోత్పత్తి జరిగిన 20-25 రోజులకు, అందుబాటులో ఉన్న మొదటి నీటిపారుదలతో లేదా మంచి వర్షం సమయంలో ఎకరానికి 200 లీటర్ల జీవామృతం అందించాలి.' },
+                        { title: 'అంతరపంట', details: 'PMDS అంతరపంటకు చాలా అనుకూలమైనది. ప్రధాన PMDS పంట మొలకెత్తిన తర్వాత, వరుసల మధ్య వేరుశనగ, మినుములు లేదా పెసలు వంటి పంటలను విత్తుకోవచ్చు.' },
                     ]
                 }
             ]

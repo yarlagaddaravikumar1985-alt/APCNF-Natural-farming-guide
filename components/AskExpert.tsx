@@ -1,12 +1,12 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { askGemini } from '../services/geminiService';
-import { ArrowPathIcon, SparklesIcon, MicrophoneIcon, CameraIcon, XCircleIcon } from './icons';
+import { ArrowPathIcon, SparklesIcon, MicrophoneIcon, CameraIcon, XCircleIcon, SpeakerIcon } from './icons';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useAudio } from '../contexts/AudioContext';
+import { getLangCode } from '../services/speechService';
 import type { ImagePart } from '../types';
 
-// FIX: Add types for the Web Speech API to resolve TypeScript errors.
-// These interfaces define the shape of the SpeechRecognition API, which is not a standard part of TypeScript's built-in DOM types.
 interface SpeechRecognitionEvent extends Event {
     readonly resultIndex: number;
     readonly results: SpeechRecognitionResultList;
@@ -47,7 +47,6 @@ interface SpeechRecognition extends EventTarget {
     abort(): void;
 }
 
-// Extend the Window interface to include SpeechRecognition and webkitSpeechRecognition for browser compatibility.
 declare global {
     interface Window {
         SpeechRecognition?: new () => SpeechRecognition;
@@ -55,36 +54,40 @@ declare global {
     }
 }
 
-// Simple markdown-to-JSX parser
 const SimpleMarkdown: React.FC<{ text: string }> = ({ text }) => {
     const lines = text.split('\n');
     return (
-        <div className="prose prose-sm max-w-none text-gray-800">
+        <div className="prose prose-sm max-w-none text-gray-800 space-y-2">
             {lines.map((line, i) => {
-                if (line.startsWith('### ')) {
-                    return <h3 key={i} className="text-lg font-semibold mt-4 mb-2">{line.substring(4)}</h3>;
+                const trimmed = line.trim();
+                if (trimmed === '') return <div key={i} className="h-2" />;
+
+                // Headings
+                if (line.startsWith('### ')) return <h3 key={i} className="text-lg font-semibold mt-4 mb-2">{line.substring(4)}</h3>;
+                if (line.startsWith('## ')) return <h2 key={i} className="text-xl font-bold mt-4 mb-2">{line.substring(3)}</h2>;
+                if (line.startsWith('# ')) return <h1 key={i} className="text-2xl font-bold mt-4 mb-2">{line.substring(2)}</h1>;
+
+                // Lists
+                if (line.startsWith('* ') || line.startsWith('- ')) {
+                    return <li key={i} className="ml-4 list-disc">{renderBold(line.substring(2))}</li>;
                 }
-                if (line.startsWith('## ')) {
-                    return <h2 key={i} className="text-xl font-bold mt-4 mb-2">{line.substring(3)}</h2>;
-                }
-                if (line.startsWith('# ')) {
-                    return <h1 key={i} className="text-2xl font-bold mt-4 mb-2">{line.substring(2)}</h1>;
-                }
-                if (line.startsWith('* ')) {
-                    return <li key={i} className="ml-4 list-disc">{line.substring(2)}</li>;
-                }
-                if (line.trim() === '') {
-                    return <br key={i} />;
-                }
-                // Basic bold support with **text**
-                const parts = line.split('**');
-                const renderedParts = parts.map((part, index) => 
-                  index % 2 === 1 ? <strong key={index}>{part}</strong> : part
-                );
                 
-                return <p key={i}>{renderedParts}</p>;
+                // Numbered lists
+                const numberedMatch = line.match(/^\d+\.\s+(.*)/);
+                if (numberedMatch) {
+                    return <li key={i} className="ml-4 list-decimal">{renderBold(numberedMatch[1])}</li>;
+                }
+
+                return <p key={i}>{renderBold(line)}</p>;
             })}
         </div>
+    );
+};
+
+const renderBold = (text: string) => {
+    const parts = text.split('**');
+    return parts.map((part, index) => 
+        index % 2 === 1 ? <strong key={index}>{part}</strong> : part
     );
 };
 
@@ -101,10 +104,12 @@ const AskExpert: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const recognitionRef = useRef<SpeechRecognition | null>(null);
   const { t, language } = useLanguage();
+  const { speak } = useAudio();
 
   const examplePrompts = [
       t('prompt1'),
       t('prompt2'),
+      t('prompt3'),
       t('prompt4'),
   ];
 
@@ -114,7 +119,6 @@ const AskExpert: React.FC = () => {
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
 
-    // Setup Speech Recognition
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
@@ -191,6 +195,17 @@ const AskExpert: React.FC = () => {
         setImage({ data: base64Data, mimeType: file.type });
       };
       reader.readAsDataURL(file);
+    }
+  };
+  
+  const handleSpeakResponse = () => {
+    if (response) {
+        const langCode = getLangCode(language);
+        const cleanText = response
+            .replace(/### |## |# |\* /g, '')
+            .replace(/\*\*/g, '')
+            .replace(/^\d+\.\s+/gm, ''); 
+        speak(cleanText, langCode);
     }
   };
 
@@ -282,7 +297,16 @@ const AskExpert: React.FC = () => {
         {error && <div className="p-4 bg-red-100 text-red-700 rounded-lg">{error}</div>}
         {response && (
           <div className="p-6 bg-white rounded-lg shadow-inner border border-gray-200">
-            <h3 className="text-xl font-semibold text-brand-brown mb-4">{t('expert_response')}:</h3>
+            <div className="flex justify-between items-center mb-4 border-b border-brand-beige pb-2">
+                <h3 className="text-xl font-semibold text-brand-brown">{t('expert_response')}:</h3>
+                <button
+                    onClick={handleSpeakResponse}
+                    className="p-2 text-brand-green hover:bg-green-50 rounded-full transition-colors"
+                    aria-label="Listen to expert's response"
+                >
+                    <SpeakerIcon className="w-7 h-7" />
+                </button>
+            </div>
             <SimpleMarkdown text={response} />
           </div>
         )}

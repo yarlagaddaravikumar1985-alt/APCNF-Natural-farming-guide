@@ -1,6 +1,6 @@
 
-import { GoogleGenAI, GenerateContentResponse } from "@google/genai";
-import type { ImagePart, Language } from '../types';
+import { GoogleGenAI, GenerateContentResponse, Type } from "@google/genai";
+import type { ImagePart, Language, WeatherData } from '../types';
 
 const API_KEY = process.env.API_KEY;
 
@@ -107,5 +107,52 @@ export const getDailyTip = async (language: Language): Promise<string> => {
     } catch (error) {
         console.error("Error fetching daily tip:", error);
         return "Could not fetch a tip today. Please check back tomorrow.";
+    }
+};
+
+export const getWeatherReport = async (lat: number, lon: number, language: Language): Promise<WeatherData> => {
+    if (!API_KEY) {
+      throw new Error("API key is not configured.");
+    }
+    
+    const languageMap: Record<Language, string> = {
+        en: 'English',
+        te: 'Telugu',
+        hi: 'Hindi',
+    };
+    const responseLanguage = languageMap[language] || 'English';
+
+    const prompt = `Provide the current weather report for latitude ${lat} and longitude ${lon}. Include the main location name (city or town). Respond in ${responseLanguage}. The condition should be a very short description, e.g., 'Partly Cloudy'.`;
+
+    const schema = {
+        type: Type.OBJECT,
+        properties: {
+            temperature: { type: Type.NUMBER, description: "Temperature in Celsius" },
+            condition: { type: Type.STRING, description: "A brief weather condition description (e.g., Sunny, Partly Cloudy, Light Rain)" },
+            humidity: { type: Type.NUMBER, description: "Humidity percentage" },
+            windSpeed: { type: Type.NUMBER, description: "Wind speed in kilometers per hour" },
+            location: { type: Type.STRING, description: "Name of the city or town" },
+        },
+        required: ["temperature", "condition", "humidity", "windSpeed", "location"],
+    };
+
+    try {
+        const response = await ai.models.generateContent({
+            model: 'gemini-3-flash-preview',
+            contents: prompt,
+            config: {
+                responseMimeType: "application/json",
+                responseSchema: schema,
+                temperature: 0.1,
+            }
+        });
+
+        const jsonStr = response.text.trim();
+        const weatherData: WeatherData = JSON.parse(jsonStr);
+        return weatherData;
+
+    } catch (error) {
+        console.error("Error fetching weather data from Gemini:", error);
+        throw new Error("Could not fetch weather report.");
     }
 };

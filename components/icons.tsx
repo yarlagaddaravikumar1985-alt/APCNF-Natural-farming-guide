@@ -95,7 +95,7 @@ export const UsersIcon: React.FC<{ className?: string }> = ({ className }) => (
 
 export const CogIcon: React.FC<{ className?: string }> = ({ className }) => (
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={className}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9.594 3.94c.09-.542.56-1.008 1.11-1.226.55-.218 1.19-.218 1.74 0 .55.218 1.02.684 1.11 1.226l.094.549c.076.443.36.83.74 1.077.38.247.83.336 1.25.274l.56-.084c.6-.09 1.18.204 1.48.732.3.528.26.84-.08 1.28l-.349.436c-.31.389-.47.882-.47 1.382v.273c0 .5.16.993.47 1.382l.349.436c.34.44.38.752.08 1.28-.3.528-.88.822-1.48.732l-.56-.084c-.42-.062-.87.027-1.25.274-.38.247-.664.634-.74 1.077l-.094.549c-.09.542-.56 1.008-1.11 1.226-.55-.218-1.19-.218-1.74 0-.55-.218-1.02-.684-1.11-1.226l-.094-.549c-.076-.443-.36-.83-.74-1.077-.38-.247-.83-.336-1.25-.274l-.56.084c-.6.09-1.18-.204-1.48-.732-.3-.528-.26-.84.08-1.28l.349.436c.31-.389.47-.882.47-1.382v-.273c0-.5-.16-.993-.47-1.382l-.349-.436c-.34-.44-.38-.752-.08-1.28.3-.528.88.822 1.48.732l.56.084c.42.062.87-.027 1.25-.274.38-.247.664.634.74-1.077l.094-.549zM12 15.75a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9.594 3.94c.09-.542.56-1.008 1.11-1.226.55-.218 1.19-.218 1.74 0 .55.218 1.02.684 1.11 1.226l.094.549c.076.443.36.83.74 1.077.38.247.83.336 1.25.274l.56-.084c.6-.09 1.18.204 1.48.732.3.528.26.84-.08 1.28l-.349.436c-.31.389-.47.882-.47 1.382v.273c0 .5.16.993.47 1.382l.349.436c.34.44.38.752.08 1.28-.3.528-.88.822-1.48.732l-.56-.084c-.42-.062-.87.027-1.25.274-.38.247-.664.634-.74 1.077l-.094.549c-.09.542-.56 1.008-1.11 1.226-.55-.218-1.19-.218-1.74 0-.55-.218-1.02-.684-1.11-1.226l-.094-.549c-.076-.443-.36-.83-.74-1.077-.38-.247-.83-.336-1.25-.274l-.56.084c-.6.09-1.18-.204-1.48.732-.3-.528-.26-.84.08-1.28l.349.436c.31-.389.47-.882.47-1.382v-.273c0-.5-.16-.993-.47-1.382l-.349-.436c-.34-.44-.38-.752-.08-1.28.3-.528.88.822 1.48.732l.56.084c.42.062.87-.027 1.25-.274.38-.247.664.634.74-1.077l.094-.549zM12 15.75a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5z" />
     </svg>
 );
 
@@ -157,5 +157,31 @@ export const CameraIcon: React.FC<{ className?: string }> = ({ className }) => (
 export const XCircleIcon: React.FC<{ className?: string }> = ({ className }) => (
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={className}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" />
+    </svg>
+);
+
+export const MapPinIcon: React.FC<{ className?: string }> = ({ className }) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={className}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+    </svg>
+);
+
+export const CloudIcon: React.FC<{ className?: string }> = ({ className }) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={className}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-5.43-2.263 4.5 4.5 0 00-8.11 3.513A4.5 4.5 0 002.25 15z" />
+    </svg>
+);
+
+export const CloudRainIcon: React.FC<{ className?: string }> = ({ className }) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={className}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18a3.75 3.75 0 0 0 1.332-7.257 3 3 0 0 0-5.43-2.263 4.5 4.5 0 0 0-8.11 3.513A4.5 4.5 0 0 0 2.25 15z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 18-1.5 2.25m3-2.25-1.5 2.25m3.75-2.25-1.5 2.25M15.75 18l-1.5 2.25" />
+    </svg>
+);
+
+export const WindIcon: React.FC<{ className?: string }> = ({ className }) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={className}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 6.75h16.5" />
     </svg>
 );

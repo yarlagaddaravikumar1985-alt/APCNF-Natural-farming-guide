@@ -67,3 +67,11 @@ export interface ImagePart {
   data: string; // base64 encoded
   mimeType: string;
 }
+
+export interface WeatherData {
+  temperature: number;
+  condition: string;
+  humidity: number;
+  windSpeed: number;
+  location: string;
+}

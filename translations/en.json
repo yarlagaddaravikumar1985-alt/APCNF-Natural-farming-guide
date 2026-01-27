@@ -61,5 +61,12 @@
     "remove_image": "Remove Image",
     "listening": "Listening...",
     "speak_now": "Speak Now",
-    "ask_with_image_placeholder": "Optionally add a question about the image..."
+    "ask_with_image_placeholder": "Optionally add a question about the image...",
+    "weather_report_for": "Weather Report for",
+    "fetching_weather": "Fetching your local weather...",
+    "geolocation_not_supported": "Geolocation is not supported by your browser.",
+    "location_permission_denied": "Could not get your location. Please enable location services in your browser settings.",
+    "weather_fetch_error": "Could not fetch weather data. Please try again later.",
+    "humidity": "Humidity",
+    "wind": "Wind"
 }

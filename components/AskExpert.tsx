@@ -1,4 +1,3 @@
-
 import React, { useState, useRef, useEffect } from 'react';
 import { askGemini } from '../services/geminiService';
 import { ArrowPathIcon, SparklesIcon, MicrophoneIcon, CameraIcon, XCircleIcon, SpeakerIcon } from './icons';
@@ -55,39 +54,70 @@ declare global {
 }
 
 const SimpleMarkdown: React.FC<{ text: string }> = ({ text }) => {
+    const renderBold = (text: string) => {
+        return text.split('**').map((part, index) => 
+            index % 2 === 1 ? <strong key={index}>{part}</strong> : part
+        );
+    };
+
+    const elements: React.ReactNode[] = [];
     const lines = text.split('\n');
+    let i = 0;
+    while (i < lines.length) {
+        const line = lines[i];
+
+        if (line.startsWith('### ')) {
+            elements.push(<h3 key={i} className="text-lg font-semibold mt-4 mb-2">{renderBold(line.substring(4))}</h3>);
+            i++;
+            continue;
+        }
+        if (line.startsWith('## ')) {
+            elements.push(<h2 key={i} className="text-xl font-bold mt-4 mb-2">{renderBold(line.substring(3))}</h2>);
+            i++;
+            continue;
+        }
+        if (line.startsWith('# ')) {
+            elements.push(<h1 key={i} className="text-2xl font-bold mt-4 mb-2">{renderBold(line.substring(2))}</h1>);
+            i++;
+            continue;
+        }
+
+        if (line.startsWith('* ') || line.startsWith('- ')) {
+            const listItems = [];
+            while (i < lines.length && (lines[i].startsWith('* ') || lines[i].startsWith('- '))) {
+                listItems.push(<li key={`ul-li-${i}`}>{renderBold(lines[i].substring(2))}</li>);
+                i++;
+            }
+            elements.push(<ul key={`ul-${i}`} className="list-disc pl-5 space-y-1">{listItems}</ul>);
+            continue;
+        }
+        
+        const numberedMatch = line.match(/^\d+\.\s+(.*)/);
+        if (numberedMatch) {
+            const listItems = [];
+            while (i < lines.length && /^\d+\.\s+.*/.test(lines[i])) {
+                const match = lines[i].match(/^\d+\.\s+(.*)/);
+                if (match) {
+                     listItems.push(<li key={`ol-li-${i}`}>{renderBold(match[1])}</li>);
+                }
+                i++;
+            }
+             elements.push(<ol key={`ol-${i}`} className="list-decimal pl-5 space-y-1">{listItems}</ol>);
+            continue;
+        }
+
+        if (line.trim() !== '') {
+            elements.push(<p key={i}>{renderBold(line)}</p>);
+        } else {
+             elements.push(<div key={`br-${i}`} className="h-2" />);
+        }
+        i++;
+    }
+
     return (
         <div className="prose prose-sm max-w-none text-gray-800 space-y-2">
-            {lines.map((line, i) => {
-                const trimmed = line.trim();
-                if (trimmed === '') return <div key={i} className="h-2" />;
-
-                // Headings
-                if (line.startsWith('### ')) return <h3 key={i} className="text-lg font-semibold mt-4 mb-2">{line.substring(4)}</h3>;
-                if (line.startsWith('## ')) return <h2 key={i} className="text-xl font-bold mt-4 mb-2">{line.substring(3)}</h2>;
-                if (line.startsWith('# ')) return <h1 key={i} className="text-2xl font-bold mt-4 mb-2">{line.substring(2)}</h1>;
-
-                // Lists
-                if (line.startsWith('* ') || line.startsWith('- ')) {
-                    return <li key={i} className="ml-4 list-disc">{renderBold(line.substring(2))}</li>;
-                }
-                
-                // Numbered lists
-                const numberedMatch = line.match(/^\d+\.\s+(.*)/);
-                if (numberedMatch) {
-                    return <li key={i} className="ml-4 list-decimal">{renderBold(numberedMatch[1])}</li>;
-                }
-
-                return <p key={i}>{renderBold(line)}</p>;
-            })}
+            {elements}
         </div>
-    );
-};
-
-const renderBold = (text: string) => {
-    const parts = text.split('**');
-    return parts.map((part, index) => 
-        index % 2 === 1 ? <strong key={index}>{part}</strong> : part
     );
 };
 
@@ -124,7 +154,7 @@ const AskExpert: React.FC = () => {
       const recognition = new SpeechRecognition();
       recognition.continuous = false;
       recognition.interimResults = false;
-      recognition.lang = language;
+      recognition.lang = getLangCode(language);
 
       recognition.onresult = (event: SpeechRecognitionEvent) => {
         const transcript = event.results[0][0].transcript;
@@ -177,8 +207,11 @@ const AskExpert: React.FC = () => {
     if (isRecording) {
       recognitionRef.current?.stop();
     } else {
-      recognitionRef.current?.start();
-      setIsRecording(true);
+      if(recognitionRef.current) {
+        recognitionRef.current.lang = getLangCode(language);
+        recognitionRef.current.start();
+        setIsRecording(true);
+      }
     }
   };
 

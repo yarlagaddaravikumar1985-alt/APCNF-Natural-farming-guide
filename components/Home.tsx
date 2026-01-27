@@ -4,6 +4,7 @@ import type { View } from '../types';
 import { BookOpenIcon, BeakerIcon, ChatBubbleIcon, ClipboardDocumentListIcon, BugAntIcon, GlobeAltIcon, UsersIcon, SparklesIcon, ShareIcon } from './icons';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getDailyTip } from '../services/geminiService';
+import Weather from './Weather';
 
 interface HomeProps {
   setView: (view: View) => void;
@@ -78,6 +79,8 @@ const Home: React.FC<HomeProps> = ({ setView }) => {
       </div>
       
       <TipOfTheDay />
+
+      <Weather />
 
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
         <Card

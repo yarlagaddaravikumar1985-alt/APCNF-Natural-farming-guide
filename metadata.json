@@ -3,6 +3,7 @@
   "description": "A mobile-friendly guide to the principles and practices of Natural Farming, featuring preparation guides, core pillars, and an AI-powered expert to answer your farming questions.",
   "requestFramePermissions": [
     "microphone",
-    "camera"
+    "camera",
+    "geolocation"
   ]
 }

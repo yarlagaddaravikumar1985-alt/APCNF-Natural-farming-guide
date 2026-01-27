@@ -4,6 +4,7 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { AudioProvider } from './contexts/AudioContext';
+import { AuthProvider } from './contexts/AuthContext';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -15,7 +16,9 @@ root.render(
   <React.StrictMode>
     <LanguageProvider>
       <AudioProvider>
-        <App />
+        <AuthProvider>
+          <App />
+        </AuthProvider>
       </AudioProvider>
     </LanguageProvider>
   </React.StrictMode>

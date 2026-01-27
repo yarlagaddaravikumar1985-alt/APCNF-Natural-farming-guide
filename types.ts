@@ -55,7 +55,6 @@ export interface Crop {
     phases: FarmingPhase[];
 }
 
-// New types for new sections
 export interface InfoCardData {
     icon: ComponentType<{ className?: string }>;
     title: string;
@@ -74,4 +73,10 @@ export interface WeatherData {
   humidity: number;
   windSpeed: number;
   location: string;
+}
+
+export interface User {
+  name: string;
+  email: string;
+  mobile: string;
 }

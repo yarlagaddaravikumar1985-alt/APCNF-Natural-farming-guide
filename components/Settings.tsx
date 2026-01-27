@@ -2,11 +2,15 @@
 import React from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAudio } from '../contexts/AudioContext';
+import { useAuth } from '../contexts/AuthContext';
 import { LanguageIcon, SpeakerIcon } from './icons';
+import Auth from './Auth';
+import Profile from './Profile';
 
 const Settings: React.FC = () => {
   const { language, setLanguage, t } = useLanguage();
   const { isAudioEnabled, toggleAudio } = useAudio();
+  const { isAuthenticated } = useAuth();
 
   const languages: Record<string, string> = {
     te: 'తెలుగు',
@@ -18,6 +22,9 @@ const Settings: React.FC = () => {
     <div>
       <h2 className="text-3xl font-bold text-center text-brand-green mb-6">{t('settings_title')}</h2>
       <div className="space-y-6 max-w-md mx-auto">
+        
+        {isAuthenticated ? <Profile /> : <Auth />}
+
         <div className="bg-white p-6 rounded-lg shadow-md">
           <h3 className="text-xl font-semibold text-brand-green mb-4 flex items-center">
             <LanguageIcon className="w-6 h-6 mr-2" />

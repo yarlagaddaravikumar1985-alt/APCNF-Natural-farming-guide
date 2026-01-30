@@ -5,6 +5,7 @@ import App from './App';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { AudioProvider } from './contexts/AudioContext';
 import { AuthProvider } from './contexts/AuthContext';
+import './index.css';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

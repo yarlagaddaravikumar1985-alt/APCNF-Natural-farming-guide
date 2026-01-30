@@ -1,4 +1,8 @@
+
 import React, { createContext, useState, useContext, ReactNode, useEffect } from 'react';
+import en from '../translations/en.json';
+import te from '../translations/te.json';
+import hi from '../translations/hi.json';
 
 type Language = 'en' | 'te' | 'hi';
 
@@ -10,25 +14,10 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+const translations: Record<Language, Record<string, string>> = { en, te, hi };
+
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [language, setLanguage] = useState<Language>('te'); // Default to Telugu
-  const [translations, setTranslations] = useState<Record<Language, Record<string, string>>>({ en: {}, te: {}, hi: {} });
-
-  useEffect(() => {
-    const loadTranslations = async () => {
-        try {
-            const [en, te, hi] = await Promise.all([
-                fetch('./translations/en.json').then(res => res.json()),
-                fetch('./translations/te.json').then(res => res.json()),
-                fetch('./translations/hi.json').then(res => res.json()),
-            ]);
-            setTranslations({ en, te, hi });
-        } catch(e) {
-            console.error("Could not load translation files.", e);
-        }
-    }
-    loadTranslations();
-  }, []);
 
   useEffect(() => {
     const savedLang = localStorage.getItem('appLanguage') as Language;

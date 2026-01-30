@@ -1,20 +1,11 @@
-
 import { GoogleGenAI, GenerateContentResponse, Type } from "@google/genai";
 import type { ImagePart, Language, WeatherData } from '../types';
 
-const API_KEY = process.env.API_KEY;
-
-if (!API_KEY) {
-  console.error("API_KEY environment variable not set.");
-}
-
-const ai = new GoogleGenAI({ apiKey: API_KEY! });
+// Fix: Use process.env.API_KEY and initialize GoogleGenAI directly as per guidelines.
+// The API key is assumed to be available in the execution environment.
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 export const askGemini = async (prompt: string, image: ImagePart | null = null, language: Language): Promise<string> => {
-  if (!API_KEY) {
-    return Promise.resolve("Error: API key is not configured. Please contact support.");
-  }
-
   const languageMap: Record<Language, string> = {
     en: 'English',
     te: 'Telugu',
@@ -79,10 +70,6 @@ export const getDailyTip = async (language: Language): Promise<string> => {
         return "You are offline. Connect to the internet to get a new tip.";
     }
 
-    if (!API_KEY) {
-        return "API key not configured. Cannot fetch daily tip.";
-    }
-    
     const languageMap: Record<Language, string> = {
         en: 'English',
         te: 'Telugu',
@@ -111,10 +98,6 @@ export const getDailyTip = async (language: Language): Promise<string> => {
 };
 
 export const getWeatherReport = async (lat: number, lon: number, language: Language): Promise<WeatherData> => {
-    if (!API_KEY) {
-      throw new Error("API key is not configured.");
-    }
-    
     const languageMap: Record<Language, string> = {
         en: 'English',
         te: 'Telugu',
